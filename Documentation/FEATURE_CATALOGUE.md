@@ -117,7 +117,7 @@ Multiplayer entries use Photon PUN 2 where shared state is required. Purely loca
 92. **Planned** — Networked throw presentation
 93. **Planned** — Networked tag / PvP state
 94. **Planned** — Tag cooldown visual
-95. **Planned** — Hit/tag feedback effects
+95. **Starter** — Hit/tag feedback effects
 96. **Planned** — Round countdown and result UI
 97. **Planned** — Team assignment visuals
 98. **Planned** — Player respawn effect
