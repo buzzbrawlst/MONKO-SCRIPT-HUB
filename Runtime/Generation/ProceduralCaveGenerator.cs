@@ -79,7 +79,7 @@ namespace Monko.Generation
             { 1, 2 }, { 1, 3 }, { 2, 3 }
         };
 
-        private Mesh generatedMesh;\n        private readonly List<Vector3> generatedChambers = new List<Vector3>();\n        private readonly List<GameObject> generatedExtras = new List<GameObject>();
+        private Mesh generatedMesh;\n        private Material generatedWaterMaterial;\n        private readonly List<Vector3> generatedChambers = new List<Vector3>();\n        private readonly List<GameObject> generatedExtras = new List<GameObject>();
 
         private void Start()
         {
@@ -322,7 +322,7 @@ namespace Monko.Generation
             if (generatedChambers.Count == 0)
                 return;
 
-            Material mat = waterMaterial != null ? waterMaterial : CreateDefaultWaterMaterial();
+            Material mat = waterMaterial != null ? waterMaterial : GetDefaultWaterMaterial();
             for (int i = 0; i < generatedChambers.Count; i++)
             {
                 Vector3 centre = generatedChambers[i];
@@ -357,7 +357,7 @@ namespace Monko.Generation
             if (shader == null)
                 shader = Shader.Find("Standard");
             Material material = new Material(shader);
-            material.name = "Generated Cave Water";
+            material.name = "Generated Cave Water";\n            generatedWaterMaterial = material;
             if (material.HasProperty("_BaseColor"))
                 material.SetColor("_BaseColor", waterColour);
             if (material.HasProperty("_Color"))
