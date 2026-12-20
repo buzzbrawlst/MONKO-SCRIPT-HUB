@@ -86,7 +86,15 @@ namespace Monko.Horror
             }
             else if (State == BrainState.Patrol)
             {
-                if (HasArrived() && Time.time >= waitUntil) SetNextPatrolPoint();
+                if (HasArrived())
+                {
+                    if (waitUntil <= 0f) waitUntil = 0f;
+                    if (Time.time >= waitUntil)
+                    {
+                        waitUntil = 0f;
+                        SetNextPatrolPoint();
+                    }
+                }
             }
         }
 
