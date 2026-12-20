@@ -31,7 +31,7 @@ Multiplayer entries use Photon PUN 2 where shared state is required. Purely loca
 18. **Planned** — Bounce surface
 19. **Planned** — Moving launch pad
 20. **Planned** — Wind tunnel volume
-21. **Planned** — Water current volume
+21. **Starter** — Water current volume
 22. **Planned** — Low-gravity zone adapter
 23. **Planned** — Speed boost zone adapter
 24. **Planned** — Movement slow zone
@@ -44,20 +44,20 @@ Multiplayer entries use Photon PUN 2 where shared state is required. Purely loca
 
 ## Water and environment
 
-31. **Planned** — Buoyancy volume
-32. **Planned** — Underwater post-processing controller
-33. **Planned** — Water splash emitter
-34. **Planned** — Underwater bubble emitter
-35. **Planned** — Waterfall force field
-36. **Planned** — Floating debris
-37. **Planned** — Rising water event
-38. **Planned** — Rain controller
-39. **Planned** — Snow particle controller
-40. **Planned** — Local fog volume
-41. **Planned** — Wind-driven foliage
-42. **Planned** — Tree sway
-43. **Planned** — Day/night cycle
-44. **Planned** — Lightning and thunder
+31. **Starter** — Buoyancy volume
+32. **Starter** — Underwater post-processing controller
+33. **Starter** — Water splash emitter
+34. **Starter** — Underwater bubble emitter
+35. **Starter** — Waterfall force field
+36. **Starter** — Floating debris
+37. **Starter** — Rising water event
+38. **Starter** — Rain controller
+39. **Starter** — Snow particle controller
+40. **Starter** — Local fog volume
+41. **Starter** — Wind-driven foliage
+42. **Starter** — Tree sway
+43. **Starter** — Day/night cycle
+44. **Starter** — Lightning and thunder
 45. **Planned** — Ambient zone mixer
 
 ## Interactive world
@@ -140,6 +140,7 @@ Multiplayer entries use Photon PUN 2 where shared state is required. Purely loca
 ## Implemented batch guides
 
 - [Batch 1 — Horror AI and atmosphere](BATCH_01_HORROR_AI.md): creature patrol/chase/search, vision and hearing, hiding spots, weighted scares, fake silhouettes, creature spawning, animation parameters, footstep noise and proximity tension audio.
+- [Batch 2 — Water, weather and environment](BATCH_02_WATER_WEATHER.md): buoyancy for Rigidbody props, water currents and waterfall forces, underwater Volume blending, splashes, bubbles, floating debris, rising water, rain/snow controls, local fog, wind, tree sway, day/night and lightning.
 
 A **Starter** entry has a source file in Runtime. Read its batch guide for component setup, Inspector configuration and troubleshooting. Starter means an initial reusable implementation; test it in your own scene and adapt it before shipping.
 
