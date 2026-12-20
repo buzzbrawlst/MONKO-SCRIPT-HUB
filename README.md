@@ -23,7 +23,7 @@ MONKO-SCRIPT-HUB/
 │   ├── Audio/
 │   ├── Horror/
 │   ├── Water/
-│   └── Weather/
+│   ├── Weather/
 │   ├── Multiplayer/
 │   ├── Interactions/
 │   ├── Player/
