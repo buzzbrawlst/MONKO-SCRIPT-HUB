@@ -62,26 +62,26 @@ Multiplayer entries use Photon PUN 2 where shared state is required. Purely loca
 
 ## Interactive world
 
-46. **Planned** — Physics door
-47. **Planned** — Key and lock interaction
-48. **Planned** — Pressure plate
+46. **Starter** — Physics door
+47. **Starter** — Key and lock interaction
+48. **Starter** — Pressure plate
 49. **Planned** — Breakable glass
-50. **Planned** — Destructible prop
+50. **Starter** — Destructible prop
 51. **Planned** — Physics bridge
 52. **Planned** — Swing bridge
-53. **Planned** — Moving platform
+53. **Starter** — Moving platform
 54. **Planned** — Rotating platform
-55. **Planned** — Lever and switch
+55. **Starter** — Lever and switch
 56. **Planned** — Pushable crate
 57. **Planned** — Pull handle
-58. **Planned** — Elevator controller
+58. **Starter** — Elevator controller
 59. **Planned** — Hidden passage
 60. **Planned** — Secret area detector
 61. **Planned** — Falling debris event
 62. **Planned** — Trap floor
-63. **Planned** — Collectible spawner
-64. **Planned** — Checkpoint beacon
-65. **Planned** — Timed course manager
+63. **Starter** — Collectible pickup
+64. **Starter** — Checkpoint beacon
+65. **Starter** — Timed course manager
 
 ## Audio and atmosphere
 
@@ -141,6 +141,7 @@ Multiplayer entries use Photon PUN 2 where shared state is required. Purely loca
 
 - [Batch 1 — Horror AI and atmosphere](BATCH_01_HORROR_AI.md): creature patrol/chase/search, vision and hearing, hiding spots, weighted scares, fake silhouettes, creature spawning, animation parameters, footstep noise and proximity tension audio.
 - [Batch 2 — Water, weather and environment](BATCH_02_WATER_WEATHER.md): buoyancy for Rigidbody props, water currents and waterfall forces, underwater Volume blending, splashes, bubbles, floating debris, rising water, rain/snow controls, local fog, wind, tree sway, day/night and lightning.
+- [Batch 3 — Interactive world systems](BATCH_03_INTERACTIVE_WORLD.md): hinge doors, key inventory and locks, pressure plates, breakable props, moving platforms, levers, elevators, collectibles, checkpoints and timed courses.
 
 A **Starter** entry has a source file in Runtime. Read its batch guide for component setup, Inspector configuration and troubleshooting. Starter means an initial reusable implementation; test it in your own scene and adapt it before shipping.
 
