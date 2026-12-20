@@ -1,0 +1,146 @@
+# Feature catalogue
+
+The catalogue is the planned scope for MONKO SCRIPT HUB. Status:
+- **Starter**: source file is already in the repository.
+- **Planned**: catalogue entry; implementation and setup guide still to be added.
+
+Multiplayer entries use Photon PUN 2 where shared state is required. Purely local visual effects do not need Photon networking.
+
+## Horror and creatures
+
+1. **Planned** — Creature patrol routes
+2. **Planned** — Creature chase state machine
+3. **Planned** — Hearing and sound investigation
+4. **Planned** — Vision cone detection
+5. **Planned** — Search last-known-player position
+6. **Planned** — Hiding spot interaction
+7. **Planned** — Randomised scare director
+8. **Planned** — Fake silhouette events
+9. **Planned** — Vent traversal
+10. **Planned** — Difficulty director
+11. **Planned** — Creature spawn director
+12. **Planned** — Footstep clue system
+13. **Planned** — Proximity tension audio
+14. **Planned** — Environmental scare triggers
+15. **Planned** — Creature animation parameter driver
+
+## GorillaLocomotion movement and surfaces
+
+16. **Planned** — Ice surface using Surface.slipPercentage
+17. **Planned** — Sticky climbing surface
+18. **Planned** — Bounce surface
+19. **Planned** — Moving launch pad
+20. **Planned** — Wind tunnel volume
+21. **Planned** — Water current volume
+22. **Planned** — Low-gravity zone adapter
+23. **Planned** — Speed boost zone adapter
+24. **Planned** — Movement slow zone
+25. **Planned** — Climbable rope
+26. **Planned** — Swinging vine
+27. **Planned** — Zipline interaction
+28. **Planned** — Hand-powered elevator
+29. **Planned** — Teleport pad with rig reinitialisation option
+30. **Planned** — Surface sound selector
+
+## Water and environment
+
+31. **Planned** — Buoyancy volume
+32. **Planned** — Underwater post-processing controller
+33. **Planned** — Water splash emitter
+34. **Planned** — Underwater bubble emitter
+35. **Planned** — Waterfall force field
+36. **Planned** — Floating debris
+37. **Planned** — Rising water event
+38. **Planned** — Rain controller
+39. **Planned** — Snow particle controller
+40. **Planned** — Local fog volume
+41. **Planned** — Wind-driven foliage
+42. **Planned** — Tree sway
+43. **Planned** — Day/night cycle
+44. **Planned** — Lightning and thunder
+45. **Planned** — Ambient zone mixer
+
+## Interactive world
+
+46. **Planned** — Physics door
+47. **Planned** — Key and lock interaction
+48. **Planned** — Pressure plate
+49. **Planned** — Breakable glass
+50. **Planned** — Destructible prop
+51. **Planned** — Physics bridge
+52. **Planned** — Swing bridge
+53. **Planned** — Moving platform
+54. **Planned** — Rotating platform
+55. **Planned** — Lever and switch
+56. **Planned** — Pushable crate
+57. **Planned** — Pull handle
+58. **Planned** — Elevator controller
+59. **Planned** — Hidden passage
+60. **Planned** — Secret area detector
+61. **Planned** — Falling debris event
+62. **Planned** — Trap floor
+63. **Planned** — Collectible spawner
+64. **Planned** — Checkpoint beacon
+65. **Planned** — Timed course manager
+
+## Audio and atmosphere
+
+66. **Planned** — Random ambient sound
+67. **Planned** — 3D sound emitter
+68. **Planned** — Dynamic music state
+69. **Planned** — Echo zone
+70. **Planned** — Cave reverb zone
+71. **Planned** — Sound lure for creatures
+72. **Planned** — Surface-based footstep audio
+73. **Planned** — Local wind audio
+74. **Planned** — Thunder distance controller
+75. **Planned** — Randomised ambience scheduler
+
+## Photon PUN 2 multiplayer visuals and interactions
+
+76. **Starter** — Network avatar head and hand pose sync
+77. **Starter** — Photon player nameplate
+78. **Planned** — Player colour custom properties
+79. **Planned** — Cosmetic visual synchronisation
+80. **Planned** — Emote synchronisation
+81. **Planned** — Speaking indicator visual
+82. **Planned** — Ping display
+83. **Planned** — Room player list
+84. **Planned** — Join/leave announcements
+85. **Planned** — Team colour indicator
+86. **Planned** — Spectator marker
+87. **Planned** — Networked particle event
+88. **Planned** — Shared door and switch state
+89. **Planned** — Shared moving platform state
+90. **Planned** — Shared collectible state
+91. **Starter** — Ownership-based network grabbable
+92. **Planned** — Networked throw presentation
+93. **Planned** — Networked tag / PvP state
+94. **Planned** — Tag cooldown visual
+95. **Planned** — Hit/tag feedback effects
+96. **Planned** — Round countdown and result UI
+97. **Planned** — Team assignment visuals
+98. **Planned** — Player respawn effect
+99. **Planned** — Networked object interaction prompt
+100. **Planned** — Late-join visual state initialisation
+
+## Utility and world systems
+
+101. **Planned** — Procedural cave layout
+102. **Planned** — Procedural maze
+103. **Planned** — Random map event director
+104. **Planned** — Quest tracker
+105. **Planned** — Achievement tracker
+106. **Planned** — Inventory data model
+107. **Planned** — In-world shop UI
+108. **Planned** — Boundary warning
+109. **Planned** — Save data wrapper
+110. **Planned** — VR comfort options
+
+## Implementation rules
+
+- Each feature gets its own folder with source, setup notes and an example where useful.
+- Multiplayer features must identify who owns or controls the state.
+- Remote player visuals must not move the local GorillaLocomotion rig.
+- Shared Rigidbody objects should have one active physics authority; remote copies should be presentation-only.
+- PvP examples in this toolkit focus on tag-style interactions and visual feedback, not weapon systems.
