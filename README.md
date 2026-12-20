@@ -53,7 +53,7 @@ PUN 2 handles networking. MONKO modules do not create a second networking layer.
 | PunPlayerColourSync | Syncs avatar colour through Photon Custom Properties |
 | PunTagVisuals | Broadcasts tag feedback particles and indicators |
 
-See [the 110-feature catalogue](Documentation/FEATURE_CATALOGUE.md) for the roadmap. Batch 1 includes horror AI and atmosphere modules, Batch 2 adds water and weather systems, and Batch 3 adds interactive world systems. Follow the [Batch 1 guide](Documentation/BATCH_01_HORROR_AI.md), [Batch 2 guide](Documentation/BATCH_02_WATER_WEATHER.md) and [Batch 3 guide](Documentation/BATCH_03_INTERACTIVE_WORLD.md) for setup and troubleshooting.
+See [the feature catalogue](Documentation/FEATURE_CATALOGUE.md) for the roadmap. Batch 1 includes horror AI and atmosphere modules, Batch 2 adds water and weather systems, and Batch 3 adds interactive world systems. Follow the [Batch 1 guide](Documentation/BATCH_01_HORROR_AI.md), [Batch 2 guide](Documentation/BATCH_02_WATER_WEATHER.md) and [Batch 3 guide](Documentation/BATCH_03_INTERACTIVE_WORLD.md) for setup and troubleshooting.
 
 ## Setup
 
