@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Monko.Horror
@@ -6,6 +7,7 @@ namespace Monko.Horror
     [RequireComponent(typeof(Collider))]
     public class HidingSpot : MonoBehaviour
     {
+        private static readonly HashSet<GameObject> HiddenPlayers = new HashSet<GameObject>();
         public string playerTag = "Player";
         public bool hidePlayerVisuals = true;
         public GameObject[] visualsToHide;
@@ -22,6 +24,7 @@ namespace Monko.Horror
         {
             if (!other.CompareTag(playerTag) || occupant != null) return;
             occupant = other.gameObject;
+            HiddenPlayers.Add(occupant);
             if (hidePlayerVisuals)
                 foreach (GameObject visual in visualsToHide)
                     if (visual != null) visual.SetActive(false);
@@ -33,10 +36,13 @@ namespace Monko.Horror
             ExitHidingSpot();
         }
 
+        public static bool IsHidden(GameObject player) => player != null && HiddenPlayers.Contains(player);
+
         public bool IsOccupiedBy(GameObject player) => occupant == player;
 
         public void ExitHidingSpot()
         {
+            if (occupant != null) HiddenPlayers.Remove(occupant);
             occupant = null;
             foreach (GameObject visual in visualsToHide)
                 if (visual != null) visual.SetActive(true);
