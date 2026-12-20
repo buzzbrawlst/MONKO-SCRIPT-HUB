@@ -126,7 +126,7 @@ Multiplayer entries use Photon PUN 2 where shared state is required. Purely loca
 
 ## Utility and world systems
 
-101. **Planned** — Procedural cave layout
+101. **Starter** — Procedural cave layout
 102. **Planned** — Procedural maze
 103. **Planned** — Random map event director
 104. **Planned** — Quest tracker
@@ -155,6 +155,7 @@ Multiplayer entries use Photon PUN 2 where shared state is required. Purely loca
 - [Batch 1 — Horror AI and atmosphere](BATCH_01_HORROR_AI.md): creature patrol/chase/search, vision and hearing, hiding spots, weighted scares, fake silhouettes, creature spawning, animation parameters, footstep noise and proximity tension audio.
 - [Batch 2 — Water, weather and environment](BATCH_02_WATER_WEATHER.md): buoyancy for Rigidbody props, water currents and waterfall forces, underwater Volume blending, splashes, bubbles, floating debris, rising water, rain/snow controls, local fog, wind, tree sway, day/night and lightning.
 - [Batch 3 — Interactive world systems](BATCH_03_INTERACTIVE_WORLD.md): hinge doors, key inventory and locks, pressure plates, breakable props, moving platforms, levers, elevators, collectibles, checkpoints and timed courses.\n- [Batch 4 — Photon multiplayer interactions](BATCH_04_PHOTON_INTERACTIONS.md): shared doors, switches, buttons, moving platform state, collectibles, networked effects, room roster, join/leave feed and avatar emotes.
+- [Batch 5 — Procedural cave generation](BATCH_05_PROCEDURAL_CAVES.md): seeded cave tunnel networks, connected branches, adjustable tunnel dimensions, generated interior mesh and collision.
 
 A **Starter** entry has a source file in Runtime. Read its batch guide for component setup, Inspector configuration and troubleshooting. Starter means an initial reusable implementation; test it in your own scene and adapt it before shipping.
 
