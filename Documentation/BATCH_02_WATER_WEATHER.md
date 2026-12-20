@@ -84,7 +84,7 @@ Do not add a non-kinematic Rigidbody to the same object; this script animates it
 3. Optionally adjust the easing curve.
 4. Call BeginRise() from a UnityEvent, button, trigger or Timeline signal.
 5. Use onRiseComplete for the event that should happen after the water reaches its target.
-6. Call ResetWater() to cancel the current rise. It stops the animation but leaves the water at its current height.
+6. Call ResetWater() to cancel the current rise and return the water to its original starting height.
 
 If the water has a trigger volume, make sure that trigger collider is on the same moving object or is parented appropriately so the gameplay volume follows the surface.
 
