@@ -67,6 +67,22 @@ body[data-theme=light] .favorite-btn{background:#fff}
 @media(max-width:720px){.cards{grid-template-columns:repeat(min(var(--card-columns),2),minmax(0,1fr))}}
 @media(max-width:460px){.cards{grid-template-columns:1fr}.toolbar .toolbar-btn{flex:1}}
 
+
+.feature-tutorial{margin:16px 0;padding:16px;border:1px solid #343d50;border-radius:13px;background:linear-gradient(145deg,#171d2a,#111722)}
+.tutorial-label{font-size:10px;letter-spacing:1.5px;font-weight:800;color:#a99bff;margin-bottom:9px}
+.feature-tutorial h3{font-size:14px;margin:15px 0 6px;color:#f0f3fb}
+.feature-tutorial p,.feature-tutorial li{font-size:12px;line-height:1.65;color:#b9c4d5}
+.feature-tutorial ol{padding-left:19px;margin:7px 0}
+.feature-tutorial li{padding:2px 0}
+.feature-tutorial .example-box{margin-top:9px;padding:12px;border-radius:10px;background:#20283a;border-left:3px solid var(--accent-user)}
+.feature-tutorial .example-box strong{display:block;font-size:11px;color:#d7d0ff;margin-bottom:5px}
+.feature-tutorial code{color:#c9c0ff;overflow-wrap:anywhere}
+.feature-tutorial .tutorial-warning{color:#f1cb88}
+body[data-theme=light] .feature-tutorial{background:#edf0f8;border-color:#d4dbe7}
+body[data-theme=light] .feature-tutorial h3{color:#202a40}
+body[data-theme=light] .feature-tutorial p,body[data-theme=light] .feature-tutorial li{color:#4d5a70}
+body[data-theme=light] .feature-tutorial .example-box{background:#e1e5f3}
+
 </style>
 </head>
 <body>
@@ -93,7 +109,7 @@ body[data-theme=light] .favorite-btn{background:#fff}
   <section class="cards" id="cards" aria-live="polite"></section>
  </main>
 </div>
-<div class="modal-backdrop" id="featureModal" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="eyebrow" id="modalCategory">FEATURE DETAILS</div><h2 id="modalTitle">Feature</h2></div><button class="modal-btn modal-close" id="modalClose" aria-label="Close dialog">✕</button></div><p class="modal-desc" id="modalDescription"></p><div class="modal-actions" id="modalActions"></div><div class="code-wrap" id="codeWrap" hidden><div class="code-head"><span id="codeFilename">C# SOURCE</span><button class="modal-btn" id="copyCode">Copy code</button></div><pre><code id="codeContent"></code></pre></div><div class="code-status" id="codeStatus">Select a feature to view its source and setup guide.</div><p class="modal-note">Source is loaded from this public GitHub repository. The setup guide explains required components and Inspector configuration.</p></section></div><div class="settings-backdrop" id="settingsModal" aria-hidden="true"><section class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="settings-head"><div><div class="eyebrow">YOUR LIBRARY</div><h2 id="settingsTitle">Page settings</h2></div><button class="modal-btn modal-close" id="settingsClose" aria-label="Close settings">✕</button></div>
+<div class="modal-backdrop" id="featureModal" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="eyebrow" id="modalCategory">FEATURE DETAILS</div><h2 id="modalTitle">Feature</h2></div><button class="modal-btn modal-close" id="modalClose" aria-label="Close dialog">✕</button></div><p class="modal-desc" id="modalDescription"></p><div class="modal-actions" id="modalActions"></div><section class="feature-tutorial" id="featureTutorial" aria-live="polite"><div class="tutorial-label">INTERACTIVE WALKTHROUGH</div><div id="tutorialContent"></div></section><div class="code-wrap" id="codeWrap" hidden><div class="code-head"><span id="codeFilename">C# SOURCE</span><button class="modal-btn" id="copyCode">Copy code</button></div><pre><code id="codeContent"></code></pre></div><div class="code-status" id="codeStatus">Select a feature to view its source and setup guide.</div><p class="modal-note">Source is loaded from this public GitHub repository. The setup guide explains required components and Inspector configuration.</p></section></div><div class="settings-backdrop" id="settingsModal" aria-hidden="true"><section class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="settings-head"><div><div class="eyebrow">YOUR LIBRARY</div><h2 id="settingsTitle">Page settings</h2></div><button class="modal-btn modal-close" id="settingsClose" aria-label="Close settings">✕</button></div>
 <div class="setting-row"><div><label for="settingTheme">Appearance</label><small>Switch between dark and light mode.</small></div><select id="settingTheme"><option value="dark">Dark</option><option value="light">Light</option></select></div>
 <div class="setting-row"><div><label for="settingAccent">Accent colour</label><small>Change the highlight colour across the page.</small></div><input id="settingAccent" type="color" value="#8b7cff"></div>
 <div class="setting-row"><div><label for="settingColumns">Card columns</label><small>Choose how many cards fit across the page.</small></div><select id="settingColumns"><option value="2">2 columns</option><option value="3">3 columns</option><option value="4">4 columns</option></select></div>
@@ -318,6 +334,7 @@ const modalClose=document.getElementById("modalClose");
 const modalTitle=document.getElementById("modalTitle");
 const modalCategory=document.getElementById("modalCategory");
 const modalDescription=document.getElementById("modalDescription");
+const tutorialContent=document.getElementById("tutorialContent");
 const modalActions=document.getElementById("modalActions");
 const codeWrap=document.getElementById("codeWrap");
 const codeContent=document.getElementById("codeContent");
@@ -333,27 +350,80 @@ const guideFor = (feature) => {
  return "Documentation/SETUP.md";
 };
 function closeFeatureModal(){modal.classList.remove("open");modal.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+
+function tutorialDetails(feature){
+ const file=feature.path?feature.path.split("/").pop():"";
+ const component=file.replace(/\.cs$/,"");
+ const category=feature.category;
+ let prerequisites=[],steps=[],example="",test="",caution="";
+ if(feature.status!=="Starter"){
+  return {title:"This feature is planned",purpose:feature.description,steps:["This catalogue entry is a design idea, not an implemented component yet.","Do not search for a C# file or expect this feature to work in a scene.","Use the roadmap to track it; when implemented, this card will link to its actual script and setup instructions."],example:"Example concept: "+feature.description+" In a finished game, you could use it in a small test room before adding it to the full map.",test:"There is no working script to test yet.",caution:"PLANNED — no implementation is included."};
+ }
+ if(category==="Horror & Creatures"||category==="Audio & Atmosphere"){
+  prerequisites=["A test scene with a Player-tagged player object and the required creature/audio objects.","For NavMesh-driven creatures, install Unity AI Navigation and bake a NavMesh.","Assign any target transforms, colliders, AudioSources, Animator or event references shown in the Inspector."];
+  steps=["Create the GameObject or prefab that should own this behaviour.","Add <code>"+escapeHTML(component)+"</code> from <code>"+escapeHTML(feature.path)+"</code>.","Assign the scene references in the Inspector. Keep the creature, player and trigger layers/tags consistent with the script's settings.","Start with short distances and low event rates, then press Play and test one behaviour at a time.","When it works in isolation, duplicate the prefab or place it in your level."];
+  example="Example: In a dark cave level, use "+escapeHTML(feature.name.toLowerCase())+" to make the creature/world react to the player. Place the relevant creature or audio object in the cave, assign the player and required references, then test the behaviour from a safe distance before tuning it.";
+  test="Enter Play Mode, trigger the behaviour once, check the Console for missing-reference warnings, then test again with the player farther away.";
+  caution="AI movement needs a baked NavMesh where applicable. Audio and scare effects are local unless a separate Photon event replicates them.";
+ }else if(category==="Water & Environment"){
+  prerequisites=["A test pool/volume with correctly sized colliders.","Rigidbody props for physics effects; render-pipeline Volume profiles for post-processing effects.","Assign particle systems, audio sources, lights or transforms only when the component exposes those fields."];
+  steps=["Create a test GameObject at the centre/edge of your water or weather area.","Add <code>"+escapeHTML(component)+"</code> from <code>"+escapeHTML(feature.path)+"</code>.","Set the trigger collider to cover only the intended area. Add a Rigidbody to props that should be affected by physics.","Assign any particle, audio, Volume, light or target references in the Inspector.","Press Play and move one test object through the area. Adjust strength, timing and size until the effect feels right."];
+  example="Example: Build a small swimming-pool test area. Put "+escapeHTML(feature.name.toLowerCase())+" on the water/weather controller object, configure its volume and references, then move a single test prop or player through the area to see the effect.";
+  test="Test with one object first, then several. Check that effects stop when objects leave the volume and that the scene still performs well.";
+  caution="Several water forces in this library affect Rigidbody props only; they do not automatically modify GorillaLocomotion player movement. URP/HDRP Volume effects need matching Volume profiles.";
+ }else if(category==="Interactive World"){
+  prerequisites=["A dedicated test scene with the target object and required colliders.","Add Rigidbody components only where the feature requires physics simulation.","For event-driven components, connect the exposed UnityEvents in the Inspector."];
+  steps=["Create the object that should use this feature (for example a door, switch, platform or pickup).","Add <code>"+escapeHTML(component)+"</code> from <code>"+escapeHTML(feature.path)+"</code> to the controlling GameObject.","Configure its collider, Rigidbody, target transforms, IDs or movement points as appropriate for the component.","Connect UnityEvents to the objects/actions that should respond. Keep referenced objects in the scene.","Press Play and trigger it manually. Verify the expected event or movement happens once, then test edge cases."];
+  example="Example: Make a small puzzle room. Use "+escapeHTML(feature.name.toLowerCase())+" as one part of the puzzle, connect its target object or event in the Inspector, then trigger it to see the door/platform/item respond.";
+  test="Test normal use, repeated use, leaving and re-entering trigger areas, and missing references. Watch the Console for warnings.";
+  caution="These starter interactions are local scene systems unless you use a separate Photon-enabled version.";
+ }else if(category==="Photon PUN 2 Multiplayer"||category==="Photon Multiplayer Interactions"){
+  prerequisites=["Photon PUN 2 imported and configured with a valid App ID.","A test scene with a PhotonView on the relevant network object where required.","Two clients in the same room to verify what each player sees."];
+  steps=["Import Photon PUN 2 and configure its App ID in PhotonServerSettings.","Add <code>"+escapeHTML(component)+"</code> to the correct avatar, network object or scene object.","Add/configure a PhotonView and ownership/instantiation settings as described in the batch guide. For stream-based components, add them to the PhotonView's Observed Components list.","Connect the required visual references and UI fields in the Inspector. Keep gameplay authority on the Master Client where the script requires it.","Build or run two clients, join the same room and trigger the feature from one client. Check that the other client sees the matching result."];
+  example="Example: Open two game clients and join the same Photon room. Put "+escapeHTML(feature.name.toLowerCase())+" on the matching network object, then trigger it on client A and confirm client B receives the expected visual/state update.";
+  test="Always test with two clients, a late joiner and a player leaving. Check PhotonView ownership and Master Client changes.";
+  caution="PUN 2 is client-hosted, not a dedicated authoritative server. Do not trust client-reported competitive results without server-side validation.";
+ }else{
+  prerequisites=["A clean Unity test scene and the GameObject this component controls.","Any references or packages listed in the component's setup guide."];
+  steps=["Create the target GameObject or prefab.","Add <code>"+escapeHTML(component)+"</code> from <code>"+escapeHTML(feature.path)+"</code>.","Assign every required Inspector reference and configure the main values.","Press Play and trigger the component using its documented method or UnityEvent.","Check the Console, then save the working setup as a prefab if you want to reuse it."];
+  example="Example: Create a small isolated test scene and use "+escapeHTML(feature.name.toLowerCase())+" for this purpose: "+escapeHTML(feature.description)+" Configure the component on the relevant object and verify the result before integrating it into your map.";
+  test="Test the main behaviour once, repeat it, and verify it handles missing references without errors.";
+  caution="Check the script source and batch guide for exact public fields and methods; do not assume fields that are not shown in the Inspector.";
+ }
+ return {title:"How to use this script",purpose:feature.description,prerequisites,steps,example,test,caution};
+}
+function renderTutorial(feature){
+ const t=tutorialDetails(feature);
+ tutorialContent.innerHTML='<h3>What this script does</h3><p>'+t.purpose+'</p>'+
+ (t.prerequisites?'<h3>Before you start</h3><ul>'+t.prerequisites.map(x=>'<li>'+x+'</li>').join("")+'</ul>':'')+
+ '<h3>Step-by-step setup</h3><ol>'+t.steps.map(x=>'<li>'+x+'</li>').join("")+'</ol>'+
+ '<div class="example-box"><strong>EXAMPLE SCENE</strong><p>'+t.example+'</p></div>'+
+ '<h3>How to test it</h3><p>'+t.test+'</p>'+
+ '<p class="tutorial-warning"><strong>Important:</strong> '+t.caution+'</p>';
+}
 function openFeature(index){
  const feature=all[index]; if(!feature)return;
  modalTitle.textContent=feature.name;
  modalCategory.textContent=feature.category+" · "+feature.status;
  modalDescription.textContent=feature.description;
+ renderTutorial(feature);
  modalActions.innerHTML="";
  codeWrap.hidden=true;codeStatus.hidden=false;activeCode="";
  if(feature.path){
-   const guide=document.createElement("a");guide.className="modal-btn primary";guide.href=guideFor(feature);guide.target="_blank";guide.rel="noopener";guide.textContent="Open setup tutorial ↗";modalActions.appendChild(guide);
-   const source=document.createElement("a");source.className="modal-btn";source.href="https://github.com/buzzbrawlst/MONKO-SCRIPT-HUB/blob/main/"+feature.path;source.target="_blank";source.rel="noopener";source.textContent="Open on GitHub ↗";modalActions.appendChild(source);
+   const guide=document.createElement("a");guide.className="modal-btn primary";guide.href=guideFor(feature);guide.target="_blank";guide.rel="noopener";guide.textContent="Open batch guide ↗";modalActions.appendChild(guide);
+   const source=document.createElement("a");source.className="modal-btn";source.href="https://github.com/buzzbrawlst/MONKO-SCRIPT-HUB/blob/main/"+feature.path;source.target="_blank";source.rel="noopener";source.textContent="Open source on GitHub ↗";modalActions.appendChild(source);
    codeStatus.textContent="Loading C# source…";
    fetch("https://raw.githubusercontent.com/buzzbrawlst/MONKO-SCRIPT-HUB/main/"+feature.path)
     .then(response=>{if(!response.ok)throw new Error("Could not load source ("+response.status+")");return response.text();})
     .then(code=>{activeCode=code;codeContent.textContent=code;codeFilename.textContent=feature.path.split("/").pop();codeWrap.hidden=false;codeStatus.hidden=true;})
-    .catch(()=>{codeStatus.hidden=false;codeStatus.textContent="Couldn't load the inline code preview. Use “Open on GitHub” above to view the full script.";});
+    .catch(()=>{codeStatus.hidden=false;codeStatus.textContent="Couldn't load the inline code preview. Use “Open source on GitHub” above to view the full script.";});
  }else{
-   const guide=document.createElement("a");guide.className="modal-btn primary";guide.href=guideFor(feature);guide.target="_blank";guide.rel="noopener";guide.textContent="Open general setup guide ↗";modalActions.appendChild(guide);
-   codeStatus.textContent="This feature is currently planned and doesn't have a C# script yet.";
+   const guide=document.createElement("a");guide.className="modal-btn primary";guide.href="Documentation/FEATURE_CATALOGUE.md";guide.target="_blank";guide.rel="noopener";guide.textContent="View feature roadmap ↗";modalActions.appendChild(guide);
+   codeStatus.textContent="This feature is planned and does not have a C# script yet.";
  }
  modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";modalClose.focus();
 }
+
 cards.addEventListener("click",event=>{const fav=event.target.closest("[data-favourite]");if(fav){event.stopPropagation();toggleFavourite(fav.dataset.favourite);return;}if(event.target.closest("details,summary,a,button"))return;const card=event.target.closest("[data-feature-index]");if(card)openFeature(Number(card.dataset.featureIndex));});
 cards.addEventListener("keydown",event=>{const card=event.target.closest("[data-feature-index]");if(card&&event.target===card&&(event.key==="Enter"||event.key===" ")){event.preventDefault();openFeature(Number(card.dataset.featureIndex));}});
 modalClose.addEventListener("click",closeFeatureModal);
