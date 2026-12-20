@@ -12,11 +12,13 @@ namespace Monko.ScriptHub
         [SerializeField] private Collider pickupCollider;
         [SerializeField] private UnityEvent onCollected;
         private bool collected;
+        private Renderer[] cachedRenderers;
 
         private void Awake()
         {
-            if (visualRoot == null) visualRoot = gameObject;
             if (pickupCollider == null) pickupCollider = GetComponent<Collider>();
+            if (visualRoot == null || visualRoot == gameObject)
+                cachedRenderers = GetComponentsInChildren<Renderer>(true);
             ApplyCollectedState();
         }
 
@@ -37,7 +39,11 @@ namespace Monko.ScriptHub
 
         private void ApplyCollectedState()
         {
-            if (visualRoot != null) visualRoot.SetActive(!collected);
+            if (visualRoot != null && visualRoot != gameObject)
+                visualRoot.SetActive(!collected);
+            else if (cachedRenderers != null)
+                foreach (Renderer item in cachedRenderers)
+                    if (item != null) item.enabled = !collected;
             if (pickupCollider != null) pickupCollider.enabled = !collected;
         }
 
