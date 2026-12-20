@@ -89,13 +89,13 @@ body[data-theme=light] .feature-tutorial .example-box{background:#e1e5f3}
 <div class="shell">
 <header class="top">
  <a class="brand" href="./"><span class="mark">M</span><span>MONKO SCRIPT HUB</span></a>
- <nav class="toplinks"><a href="https://github.com/buzzbrawlst/MONKO-SCRIPT-HUB">GitHub ↗</a><a href="Documentation/SETUP.md">Setup guide</a><a href="Documentation/FEATURE_CATALOGUE.md">Roadmap</a><a href="Documentation/BATCH_01_HORROR_AI.md">Batch 1 guide</a><a href="Documentation/BATCH_02_WATER_WEATHER.md">Batch 2 guide</a><a href="Documentation/BATCH_03_INTERACTIVE_WORLD.md">Batch 3 guide</a><a href="Documentation/BATCH_04_PHOTON_INTERACTIONS.md">Batch 4 guide</a><button class="toolbar-btn" id="openSettingsTop" type="button">⚙ Settings</button></nav>
+ <nav class="toplinks"><a href="https://github.com/buzzbrawlst/MONKO-SCRIPT-HUB">GitHub ↗</a><a href="Documentation/SETUP.md">Setup guide</a><a href="Documentation/FEATURE_CATALOGUE.md">Roadmap</a><a href="Documentation/BATCH_01_HORROR_AI.md">Batch 1 guide</a><a href="Documentation/BATCH_02_WATER_WEATHER.md">Batch 2 guide</a><a href="Documentation/BATCH_03_INTERACTIVE_WORLD.md">Batch 3 guide</a><a href="Documentation/BATCH_04_PHOTON_INTERACTIONS.md">Batch 4 guide</a><a href="Documentation/BATCH_05_PROCEDURAL_CAVES.md">Batch 5 guide</a><button class="toolbar-btn" id="openSettingsTop" type="button">⚙ Settings</button></nav>
 </header>
 <section class="hero">
  <div class="eyebrow">Unity 6 · GorillaLocomotion · Photon PUN 2</div>
  <h1>Your next feature starts <span>here.</span></h1>
  <p>A growing library of scripts, systems and setup guides for Gorilla Tag-style VR games. Browse the catalogue, find a feature and jump straight into its implementation.</p>
- <div class="stats"><div class="stat"><strong id="totalStat">119</strong> features planned</div><div class="stat"><strong id="readyStat">50</strong> starter scripts</div><div class="stat"><strong>Unity 6</strong> target</div></div>
+ <div class="stats"><div class="stat"><strong id="totalStat">120</strong> features in catalogue</div><div class="stat"><strong id="readyStat">51</strong> starter scripts</div><div class="stat"><strong>Unity 6</strong> target</div></div>
 </section>
 <div class="toolbar">
  <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search scripts, features or keywords…" autocomplete="off"></label>
@@ -233,7 +233,7 @@ const features = [
 ["Late-join visual state initialisation","Planned","Photon PUN 2","Initialise cosmetics and avatar visuals for players joining late."]
 ]],
 ["Utilities & World Systems",[
-["Procedural cave layout","Planned","Generation","Generate cave rooms and connecting passages."],
+["Procedural cave layout","Starter","Generation","Generate seeded cave tunnels with connected branches and a walkable interior mesh.","Runtime/Generation/ProceduralCaveGenerator.cs"],
 ["Procedural maze","Planned","Generation","Generate a maze from configurable rules."],
 ["Random map event director","Planned","Gameplay","Schedule random world events."],
 ["Quest tracker","Planned","Gameplay","Track objectives and completion state."],
@@ -343,6 +343,7 @@ const codeFilename=document.getElementById("codeFilename");
 const copyCode=document.getElementById("copyCode");
 let activeCode="";
 const guideFor = (feature) => {
+ if(feature.path?.includes("/Generation/")) return "Documentation/BATCH_05_PROCEDURAL_CAVES.md";
  if(feature.path?.includes("/Horror/")||feature.path?.includes("/Audio/")) return "Documentation/BATCH_01_HORROR_AI.md";
  if(feature.path?.includes("/Water/")||feature.path?.includes("/Weather/")) return "Documentation/BATCH_02_WATER_WEATHER.md";
  if(feature.path?.includes("/Interactions/")) return "Documentation/BATCH_03_INTERACTIVE_WORLD.md";
@@ -359,7 +360,13 @@ function tutorialDetails(feature){
  if(feature.status!=="Starter"){
   return {title:"This feature is planned",purpose:feature.description,steps:["This catalogue entry is a design idea, not an implemented component yet.","Do not search for a C# file or expect this feature to work in a scene.","Use the roadmap to track it; when implemented, this card will link to its actual script and setup instructions."],example:"Example concept: "+feature.description+" In a finished game, you could use it in a small test room before adding it to the full map.",test:"There is no working script to test yet.",caution:"PLANNED — no implementation is included."};
  }
- if(category==="Horror & Creatures"||category==="Audio & Atmosphere"){
+ if(category==="Utilities & World Systems"&&feature.path?.includes("/Generation/")){
+  prerequisites=["Unity 6 project with a MeshFilter, MeshRenderer and MeshCollider available (the component adds these automatically).","A cave wall material. A basic opaque URP Lit or Standard material is enough.","A small empty test scene; no GorillaLocomotion or Photon package is required for this generator."];
+  steps=["Create an empty GameObject named Generated Cave and add ProceduralCaveGenerator from Runtime/Generation/ProceduralCaveGenerator.cs.","Assign a cave material in the Inspector and keep Generate On Start enabled for the first test.","Set a seed, main tunnel segment count, branch count and tunnel radii. The same seed and settings reproduce the same layout.","Press Play. The entrance is near the GameObject origin and the main tunnel extends generally forward. Keep the cave object's scale at 1,1,1 while tuning.","For a different cave, change Seed. For smoother walls, lower Voxel Size gradually; for faster generation, raise it or reduce the branch count."];
+  example="Example: Place the generator at the entrance location of your level. Set Seed to 7421, Main Tunnel Segments to 16, Branch Count to 3, Segment Length to 5, Main Tunnel Radius to 3.5 and Voxel Size to 0.8. Press Play to generate a main cave with three connected side passages and collision walls.";
+  test="Walk through the entrance in Play Mode, check that the side branches connect, and verify that the MeshCollider blocks the cave walls. Try several seeds and test performance on the target VR headset.";
+  caution="This generator creates local geometry, not Photon-synchronised data. For multiplayer, use the same seed/settings on each client or distribute a baked mesh. It does not add rocks, lighting, NavMesh, water or decorations.";
+ }else if(category==="Horror & Creatures"||category==="Audio & Atmosphere"){
   prerequisites=["A test scene with a Player-tagged player object and the required creature/audio objects.","For NavMesh-driven creatures, install Unity AI Navigation and bake a NavMesh.","Assign any target transforms, colliders, AudioSources, Animator or event references shown in the Inspector."];
   steps=["Create the GameObject or prefab that should own this behaviour.","Add <code>"+escapeHTML(component)+"</code> from <code>"+escapeHTML(feature.path)+"</code>.","Assign the scene references in the Inspector. Keep the creature, player and trigger layers/tags consistent with the script's settings.","Start with short distances and low event rates, then press Play and test one behaviour at a time.","When it works in isolation, duplicate the prefab or place it in your level."];
   example="Example: In a dark cave level, use "+escapeHTML(feature.name.toLowerCase())+" to make the creature/world react to the player. Place the relevant creature or audio object in the cave, assign the player and required references, then test the behaviour from a safe distance before tuning it.";
@@ -471,6 +478,7 @@ function applyPreferences(){
 }
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function guideForCard(feature){
+ if(feature.path?.includes("/Generation/"))return "Documentation/BATCH_05_PROCEDURAL_CAVES.md";
  if(feature.path?.includes("/Horror/")||feature.path?.includes("/Audio/"))return "Documentation/BATCH_01_HORROR_AI.md";
  if(feature.path?.includes("/Water/")||feature.path?.includes("/Weather/"))return "Documentation/BATCH_02_WATER_WEATHER.md";
  if(feature.path?.includes("/Interactions/"))return "Documentation/BATCH_03_INTERACTIVE_WORLD.md";
