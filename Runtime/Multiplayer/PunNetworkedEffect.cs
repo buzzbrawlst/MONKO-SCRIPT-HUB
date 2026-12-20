@@ -14,6 +14,7 @@ namespace Monko.ScriptHub
 
         public void PlayForEveryone()
         {
+            if (!PhotonNetwork.InRoom) return;
             Vector3 position = effectPoint != null ? effectPoint.position : transform.position;
             photonView.RPC(nameof(PlayRemoteEffect), RpcTarget.All, position);
         }
