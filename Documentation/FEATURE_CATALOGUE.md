@@ -137,6 +137,12 @@ Multiplayer entries use Photon PUN 2 where shared state is required. Purely loca
 109. **Planned** — Save data wrapper
 110. **Planned** — VR comfort options
 
+## Implemented batch guides
+
+- [Batch 1 — Horror AI and atmosphere](BATCH_01_HORROR_AI.md): creature patrol/chase/search, vision and hearing, hiding spots, weighted scares, fake silhouettes, creature spawning, animation parameters, footstep noise and proximity tension audio.
+
+A **Starter** entry has a source file in Runtime. Read its batch guide for component setup, Inspector configuration and troubleshooting. Starter means an initial reusable implementation; test it in your own scene and adapt it before shipping.
+
 ## Implementation rules
 
 - Each feature gets its own folder with source, setup notes and an example where useful.
