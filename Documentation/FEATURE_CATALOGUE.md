@@ -124,7 +124,7 @@ Multiplayer entries use Photon PUN 2 where shared state is required. Purely loca
 99. **Planned** — Networked object interaction prompt
 100. **Planned** — Late-join visual state initialisation
 
-## Photon multiplayer interactions (Batch 4)\n\n111. **Starter** — Shared door state (Master Client controlled)\n112. **Starter** — Shared switch state\n113. **Starter** — Shared button event with cooldown\n114. **Starter** — Networked moving platform pose\n115. **Starter** — Shared one-time collectible state\n116. **Starter** — Networked particle/audio event\n117. **Starter** — Room player roster UI\n118. **Starter** — Join/leave announcement feed\n119. **Starter** — Networked avatar emote triggers\n\n## Utility and world systems
+## Utility and world systems
 
 101. **Planned** — Procedural cave layout
 102. **Planned** — Procedural maze
@@ -136,6 +136,19 @@ Multiplayer entries use Photon PUN 2 where shared state is required. Purely loca
 108. **Planned** — Boundary warning
 109. **Planned** — Save data wrapper
 110. **Planned** — VR comfort options
+
+## Photon multiplayer interactions (Batch 4)
+
+111. **Starter** — Shared door state (Master Client controlled)
+112. **Starter** — Shared switch state
+113. **Starter** — Shared button event with cooldown
+114. **Starter** — Networked moving platform pose
+115. **Starter** — Shared one-time collectible state
+116. **Starter** — Networked particle/audio event
+117. **Starter** — Room player roster UI
+118. **Starter** — Join/leave announcement feed
+119. **Starter** — Networked avatar emote triggers
+
 
 ## Implemented batch guides
 
