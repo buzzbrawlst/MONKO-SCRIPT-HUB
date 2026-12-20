@@ -17,20 +17,32 @@ namespace Monko.Generation
         [Header("Generation")]
         [Min(0)] public int seed = 12345;
         public bool generateOnStart = true;
-        [Min(3)] public int mainTunnelSegments = 14;
-        [Min(2)] public int branchCount = 3;
-        [Min(2)] public int branchSegments = 6;
+        [Min(3)] public int mainTunnelSegments = 26;
+        [Min(0)] public int branchCount = 8;
+        [Min(2)] public int branchSegments = 12;
 
         [Header("Tunnel Shape")]
-        [Min(0.5f)] public float segmentLength = 5f;
-        [Min(1f)] public float mainTunnelRadius = 3.5f;
-        [Min(0f)] public float branchRadius = 2.6f;
+        [Min(0.5f)] public float segmentLength = 12f;
+        [Min(1f)] public float mainTunnelRadius = 6.5f;
+        [Min(0f)] public float branchRadius = 5f;
         [Range(0f, 1f)] public float radiusVariation = 0.18f;
         [Range(0f, 45f)] public float turnVariation = 18f;
         [Range(0f, 20f)] public float verticalVariation = 7f;
 
+        [Header("Open Chambers")]
+        [Min(0)] public int chamberCount = 5;
+        [Min(8f)] public float chamberRadius = 15f;
+        [Range(0f, 1f)] public float chamberVerticalVariation = 0.35f;
+
+        [Header("Underground Water")]
+        public bool generateWaterPools = true;
+        [Range(0.1f, 0.9f)] public float waterHeightInChamber = 0.32f;
+        public Color waterColour = new Color(0.08f, 0.48f, 0.62f, 0.72f);
+        [Min(0f)] public float waterPlaneInset = 1.5f;
+        public Material waterMaterial;
+
         [Header("Mesh Quality")]
-        [Min(0.35f)] public float voxelSize = 0.9f;
+        [Min(0.35f)] public float voxelSize = 1.8f;
         [Min(10000)] public int maximumGridPoints = 180000;
         public bool createMeshCollider = true;
         public Material caveMaterial;
@@ -67,7 +79,7 @@ namespace Monko.Generation
             { 1, 2 }, { 1, 3 }, { 2, 3 }
         };
 
-        private Mesh generatedMesh;
+        private Mesh generatedMesh;\n        private readonly List<Vector3> generatedChambers = new List<Vector3>();\n        private readonly List<GameObject> generatedExtras = new List<GameObject>();
 
         private void Start()
         {
@@ -90,7 +102,7 @@ namespace Monko.Generation
         [ContextMenu("Generate Cave")]
         public void Generate()
         {
-            List<TunnelSegment> segments = BuildTunnelNetwork();
+            ClearGeneratedExtras();\n            List<TunnelSegment> segments = BuildTunnelNetwork();
             if (segments.Count == 0)
                 return;
 
@@ -174,13 +186,13 @@ namespace Monko.Generation
                 meshCollider.sharedMesh = null;
             }
 
-            Debug.Log("Cave generated: " + segments.Count + " tunnel segments, " + vertices.Count / 3 + " surface triangles, voxel size " + resolution.ToString("F2") + ".", this);
+            if (generateWaterPools)\n                GenerateWaterFeatures();\n\n            Debug.Log("Large cave generated: " + segments.Count + " tunnel/chamber volumes, " + vertices.Count / 3 + " surface triangles, " + generatedExtras.Count + " water features, voxel size " + resolution.ToString("F2") + ".", this);
         }
 
         [ContextMenu("Clear Generated Cave")]
         public void ClearGeneratedCave()
         {
-            GetComponent<MeshFilter>().sharedMesh = null;
+            ClearGeneratedExtras();\n            GetComponent<MeshFilter>().sharedMesh = null;
             GetComponent<MeshCollider>().sharedMesh = null;
             if (generatedMesh != null)
             {
@@ -302,6 +314,117 @@ namespace Monko.Generation
             }
 
             return best;
+        }
+
+
+        private void GenerateWaterFeatures()
+        {
+            if (generatedChambers.Count == 0)
+                return;
+
+            Material mat = waterMaterial != null ? waterMaterial : CreateDefaultWaterMaterial();
+            for (int i = 0; i < generatedChambers.Count; i++)
+            {
+                Vector3 centre = generatedChambers[i];
+                float radius = chamberRadius * 0.72f;
+                float surfaceY = centre.y - chamberRadius * (1f - waterHeightInChamber);
+                GameObject pool = new GameObject("Cave Water Pool " + (i + 1));
+                pool.transform.SetParent(transform, false);
+                pool.transform.localPosition = new Vector3(centre.x, surfaceY, centre.z);
+                pool.transform.localRotation = Quaternion.identity;
+                MeshFilter filter = pool.AddComponent<MeshFilter>();
+                MeshRenderer renderer = pool.AddComponent<MeshRenderer>();
+                filter.sharedMesh = CreateWaterDisc(radius - waterPlaneInset);
+                renderer.sharedMaterial = mat;
+                generatedExtras.Add(pool);
+
+                // A soft cyan point light gives the water a readable edge in dark caves.
+                GameObject glow = new GameObject("Water Glow " + (i + 1));
+                glow.transform.SetParent(transform, false);
+                glow.transform.localPosition = new Vector3(centre.x, surfaceY + 0.15f, centre.z);
+                Light light = glow.AddComponent<Light>();
+                light.type = LightType.Point;
+                light.color = new Color(0.12f, 0.62f, 0.78f);
+                light.intensity = 1.1f;
+                light.range = radius * 1.4f;
+                generatedExtras.Add(glow);
+            }
+        }
+
+        private Material CreateDefaultWaterMaterial()
+        {
+            Shader shader = Shader.Find("Universal Render Pipeline/Unlit");
+            if (shader == null)
+                shader = Shader.Find("Standard");
+            Material material = new Material(shader);
+            material.name = "Generated Cave Water";
+            if (material.HasProperty("_BaseColor"))
+                material.SetColor("_BaseColor", waterColour);
+            if (material.HasProperty("_Color"))
+                material.SetColor("_Color", waterColour);
+            if (material.HasProperty("_Surface"))
+                material.SetFloat("_Surface", 1f);
+            if (material.HasProperty("_Blend"))
+                material.SetFloat("_Blend", 0f);
+            if (material.HasProperty("_Mode"))
+            {
+                material.SetFloat("_Mode", 3f);
+                material.SetInt("_SrcBlend", (int)UnityEngine.Rendering.BlendMode.SrcAlpha);
+                material.SetInt("_DstBlend", (int)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+                material.SetInt("_ZWrite", 0);
+                material.EnableKeyword("_ALPHABLEND_ON");
+                material.renderQueue = 3000;
+            }
+            return material;
+        }
+
+        private static Mesh CreateWaterDisc(float radius)
+        {
+            int sides = 48;
+            Vector3[] vertices = new Vector3[sides + 1];
+            Vector2[] uv = new Vector2[sides + 1];
+            int[] triangles = new int[sides * 3];
+            vertices[0] = Vector3.zero;
+            uv[0] = new Vector2(0.5f, 0.5f);
+            for (int i = 0; i < sides; i++)
+            {
+                float angle = Mathf.PI * 2f * i / sides;
+                float x = Mathf.Cos(angle) * radius;
+                float z = Mathf.Sin(angle) * radius;
+                vertices[i + 1] = new Vector3(x, 0f, z);
+                uv[i + 1] = new Vector2(0.5f + x / (radius * 2f), 0.5f + z / (radius * 2f));
+                int next = (i + 1) % sides;
+                triangles[i * 3] = 0;
+                triangles[i * 3 + 1] = i + 1;
+                triangles[i * 3 + 2] = next + 1;
+            }
+            Mesh mesh = new Mesh();
+            mesh.name = "Cave Water Surface";
+            mesh.vertices = vertices;
+            mesh.uv = uv;
+            mesh.triangles = triangles;
+            mesh.RecalculateNormals();
+            return mesh;
+        }
+
+        private void ClearGeneratedExtras()
+        {
+            for (int i = generatedExtras.Count - 1; i >= 0; i--)
+            {
+                GameObject item = generatedExtras[i];
+                if (item != null)
+                {
+                    MeshFilter filter = item.GetComponent<MeshFilter>();
+                    if (filter != null && filter.sharedMesh != null)
+                    {
+                        if (Application.isPlaying) Destroy(filter.sharedMesh);
+                        else DestroyImmediate(filter.sharedMesh);
+                    }
+                    if (Application.isPlaying) Destroy(item);
+                    else DestroyImmediate(item);
+                }
+            }
+            generatedExtras.Clear();
         }
 
         private void BuildSurface(float[] field, Vector3 min, float resolution, int sx, int sy, int sz,
