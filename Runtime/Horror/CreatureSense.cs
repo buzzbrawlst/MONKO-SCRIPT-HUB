@@ -68,8 +68,7 @@ namespace Monko.Horror
 
         private bool IsTargetHidden()
         {
-            HidingSpot hidingSpot = target.GetComponentInParent<HidingSpot>();
-            return hidingSpot != null && hidingSpot.IsOccupiedBy(target.gameObject);
+            return HidingSpot.IsHidden(target.gameObject);
         }
 
         private void OnNoiseMade(Vector3 position, float radius, GameObject source)
