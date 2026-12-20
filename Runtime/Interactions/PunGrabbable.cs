@@ -7,6 +7,7 @@ namespace Monko.ScriptHub
     /// Ownership-based network grabbable. Call TryGrab(handAnchor), then
     /// Release(handVelocity, handAngularVelocity).
     /// Configure the PhotonView Ownership Transfer option as Takeover.
+    /// Remote copies are kinematic and follow the owner's replicated pose.
     /// </summary>
     [RequireComponent(typeof(PhotonView))]
     [RequireComponent(typeof(Rigidbody))]
@@ -25,8 +26,6 @@ namespace Monko.ScriptHub
         private Transform localHandAnchor;
         private Vector3 targetPosition;
         private Quaternion targetRotation;
-        private Vector3 targetVelocity;
-        private Vector3 targetAngularVelocity;
         private bool networkGrabbed;
         private bool hasReceivedState;
 
@@ -38,8 +37,17 @@ namespace Monko.ScriptHub
             body = GetComponent<Rigidbody>();
             targetPosition = body.position;
             targetRotation = body.rotation;
+
+            // Remote copies are presentation-only; never simulate the same
+            // networked rigidbody independently on every client.
+            if (!photonView.IsMine)
+                body.isKinematic = true;
         }
 
+        /// <summary>
+        /// Attempts to take ownership and attach this object to a local hand.
+        /// Requires PhotonView Ownership Transfer = Takeover.
+        /// </summary>
         public bool TryGrab(Transform handAnchor)
         {
             if (handAnchor == null || !PhotonNetwork.InRoom || networkGrabbed)
@@ -47,8 +55,11 @@ namespace Monko.ScriptHub
 
             if (!photonView.IsMine)
             {
-                if (photonView.OwnershipTransfer == OwnershipOption.Fixed)
+                if (photonView.OwnershipTransfer != OwnershipOption.Takeover)
+                {
+                    Debug.LogWarning("PunGrabbable requires PhotonView Ownership Transfer = Takeover.", this);
                     return false;
+                }
 
                 photonView.TransferOwnership(PhotonNetwork.LocalPlayer);
             }
@@ -58,6 +69,9 @@ namespace Monko.ScriptHub
             return true;
         }
 
+        /// <summary>
+        /// Releases the object. Supply velocities measured from the tracked hand.
+        /// </summary>
         public void Release(Vector3 handVelocity, Vector3 handAngularVelocity)
         {
             if (!photonView.IsMine || localHandAnchor == null)
@@ -83,25 +97,17 @@ namespace Monko.ScriptHub
                 return;
             }
 
-            if (!hasReceivedState) return;
+            // Non-owners only display the latest network state. They do not
+            // run their own physics simulation for this shared object.
+            body.isKinematic = true;
+            if (!hasReceivedState)
+                return;
 
             float pt = 1f - Mathf.Exp(-positionLerpSpeed * Time.deltaTime);
             float rt = 1f - Mathf.Exp(-rotationLerpSpeed * Time.deltaTime);
 
-            if (networkGrabbed)
-            {
-                body.isKinematic = true;
-                body.position = Vector3.Lerp(body.position, targetPosition, pt);
-                body.rotation = Quaternion.Slerp(body.rotation, targetRotation, rt);
-            }
-            else
-            {
-                body.isKinematic = false;
-                body.position = Vector3.Lerp(body.position, targetPosition, pt);
-                body.rotation = Quaternion.Slerp(body.rotation, targetRotation, rt);
-                body.velocity = Vector3.Lerp(body.velocity, targetVelocity, pt);
-                body.angularVelocity = Vector3.Lerp(body.angularVelocity, targetAngularVelocity, pt);
-            }
+            body.position = Vector3.Lerp(body.position, targetPosition, pt);
+            body.rotation = Quaternion.Slerp(body.rotation, targetRotation, rt);
         }
 
         public void OnPhotonSerializeView(PhotonStream stream, PhotonMessageInfo info)
@@ -110,16 +116,12 @@ namespace Monko.ScriptHub
             {
                 stream.SendNext(body.position);
                 stream.SendNext(body.rotation);
-                stream.SendNext(body.velocity);
-                stream.SendNext(body.angularVelocity);
                 stream.SendNext(networkGrabbed);
             }
             else
             {
                 targetPosition = (Vector3)stream.ReceiveNext();
                 targetRotation = (Quaternion)stream.ReceiveNext();
-                targetVelocity = (Vector3)stream.ReceiveNext();
-                targetAngularVelocity = (Vector3)stream.ReceiveNext();
                 networkGrabbed = (bool)stream.ReceiveNext();
                 hasReceivedState = true;
             }
