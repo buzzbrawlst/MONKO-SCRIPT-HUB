@@ -40,7 +40,7 @@ namespace Monko.ScriptHub
         {
             if (PhotonNetwork.IsMasterClient)
             {
-                progress += direction * speed * Time.deltaTime / Vector3.Distance(pointA.position, pointB.position).Max(0.01f);
+                progress += direction * speed * Time.deltaTime / Mathf.Max(0.01f, Vector3.Distance(pointA.position, pointB.position));
                 if (progress >= 1f) { progress = 1f; direction = -1; }
                 if (progress <= 0f) { progress = 0f; direction = 1; }
                 transform.position = Vector3.Lerp(pointA.position, pointB.position, progress);
@@ -74,8 +74,4 @@ namespace Monko.ScriptHub
         }
     }
 
-    internal static class PunPlatformFloatExtensions
-    {
-        public static float Max(this float value, float minimum) => value < minimum ? minimum : value;
-    }
 }
