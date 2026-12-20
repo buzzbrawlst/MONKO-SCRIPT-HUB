@@ -11,6 +11,10 @@ A modular Unity 6 toolkit for Gorilla Tag-style VR projects using **GorillaLocom
 - Photon PUN 2 for multiplayer
 - C# scripts configured through the Unity Inspector
 
+## Browse the catalogue
+
+The searchable web catalogue is in [`index.html`](index.html). To publish it with GitHub Pages, open **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save. GitHub will provide the published site URL.
+
 ## Repository layout
 
 ```
