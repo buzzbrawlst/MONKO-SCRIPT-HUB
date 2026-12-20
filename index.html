@@ -394,12 +394,27 @@ function tutorialDetails(feature){
 }
 function renderTutorial(feature){
  const t=tutorialDetails(feature);
+ const portability='<h3>Use it in a different Unity project</h3>'+
+ '<p>These scripts are not tied to the MONKO project folder. You can copy the <code>.cs</code> file into your own project, but you must bring over its dependencies and make sure its namespace and references match your setup.</p>'+
+ '<ol>'+
+ '<li><strong>Copy the script:</strong> Download the C# file from the source link and place it somewhere under your project\'s <code>Assets</code> folder (for example, <code>Assets/Scripts/MonkoFeatures/</code>). Unity will compile it automatically.</li>'+
+ '<li><strong>Check its namespace:</strong> At the top or bottom of the file, look for <code>namespace SomeName { ... }</code>. That namespace is just a code-organising name; it does not need to match your folder or project name. You can keep it as-is, or rename it to your own namespace (for example, <code>namespace MyGame.Gameplay</code>).</li>'+
+ '<li><strong>Update references if you rename it:</strong> Search the project for the old namespace. Change matching <code>using Old.Namespace;</code> lines to <code>using MyGame.Gameplay;</code>. Also update fully qualified names such as <code>Old.Namespace.MyComponent</code>. Rename the namespace declaration and all references together, then let Unity recompile.</li>'+
+ '<li><strong>If you do not want a namespace:</strong> You can remove the <code>namespace ... { }</code> wrapper only if you also remove or update every <code>using</code> and fully qualified reference to it. Keeping a namespace is usually cleaner and helps avoid class-name clashes.</li>'+
+ '<li><strong>Keep file and class names aligned:</strong> For a normal Unity <code>MonoBehaviour</code>, the filename should match the public class name exactly, including capitalisation. If you rename the file, rename the class too.</li>'+
+ '<li><strong>Resolve missing dependencies:</strong> Read the <code>using</code> lines and compiler errors. Unity built-ins such as <code>UnityEngine</code> are already available. External packages (for example Photon PUN 2 or AI Navigation) must be installed in your own project. A <code>using</code> statement alone does not install a package.</li>'+
+ '<li><strong>Reconnect Inspector references:</strong> After copying, add the component to a GameObject and assign its own scene references again. References from the original project do not come across with a loose C# file. If Unity says the script class cannot be found, fix compile errors first and check the filename/class-name match.</li>'+
+ '<li><strong>Check assembly definitions:</strong> If your project uses <code>.asmdef</code> files, make sure the assembly containing this script references the assemblies for every required package and any other scripts it uses.</li>'+
+ '</ol>'+
+ '<div class="example-box"><strong>NAMESPACE CHANGE EXAMPLE</strong><p>Original declaration: <code>namespace Monko.Horror</code>. Your project namespace: <code>MyGame.AI</code>. Change the declaration to <code>namespace MyGame.AI</code>, then change other scripts that say <code>using Monko.Horror;</code> to <code>using MyGame.AI;</code>. If another script uses <code>Monko.Horror.CreatureBrain</code>, change that too. Do not change unrelated namespaces such as <code>UnityEngine</code> or <code>Photon.Pun</code>.</p></div>'+
+ '<p class="tutorial-warning"><strong>Important:</strong> Renaming a namespace does not remove a feature\'s dependency on GorillaLocomotion, Photon PUN 2, AI Navigation, or another package. If a script directly uses one of those APIs, install that dependency or adapt the code. Check the source file\'s <code>using</code> statements and compiler errors rather than deleting namespaces at random.</p>';
  tutorialContent.innerHTML='<h3>What this script does</h3><p>'+t.purpose+'</p>'+
  (t.prerequisites?'<h3>Before you start</h3><ul>'+t.prerequisites.map(x=>'<li>'+x+'</li>').join("")+'</ul>':'')+
  '<h3>Step-by-step setup</h3><ol>'+t.steps.map(x=>'<li>'+x+'</li>').join("")+'</ol>'+
  '<div class="example-box"><strong>EXAMPLE SCENE</strong><p>'+t.example+'</p></div>'+
  '<h3>How to test it</h3><p>'+t.test+'</p>'+
- '<p class="tutorial-warning"><strong>Important:</strong> '+t.caution+'</p>';
+ portability+
+ '<p class="tutorial-warning"><strong>Feature notes:</strong> '+t.caution+'</p>';
 }
 function openFeature(index){
  const feature=all[index]; if(!feature)return;
