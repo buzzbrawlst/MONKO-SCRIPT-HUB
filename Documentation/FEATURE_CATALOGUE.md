@@ -124,7 +124,7 @@ Multiplayer entries use Photon PUN 2 where shared state is required. Purely loca
 99. **Planned** — Networked object interaction prompt
 100. **Planned** — Late-join visual state initialisation
 
-## Utility and world systems
+## Photon multiplayer interactions (Batch 4)\n\n111. **Starter** — Shared door state (Master Client controlled)\n112. **Starter** — Shared switch state\n113. **Starter** — Shared button event with cooldown\n114. **Starter** — Networked moving platform pose\n115. **Starter** — Shared one-time collectible state\n116. **Starter** — Networked particle/audio event\n117. **Starter** — Room player roster UI\n118. **Starter** — Join/leave announcement feed\n119. **Starter** — Networked avatar emote triggers\n\n## Utility and world systems
 
 101. **Planned** — Procedural cave layout
 102. **Planned** — Procedural maze
@@ -141,7 +141,7 @@ Multiplayer entries use Photon PUN 2 where shared state is required. Purely loca
 
 - [Batch 1 — Horror AI and atmosphere](BATCH_01_HORROR_AI.md): creature patrol/chase/search, vision and hearing, hiding spots, weighted scares, fake silhouettes, creature spawning, animation parameters, footstep noise and proximity tension audio.
 - [Batch 2 — Water, weather and environment](BATCH_02_WATER_WEATHER.md): buoyancy for Rigidbody props, water currents and waterfall forces, underwater Volume blending, splashes, bubbles, floating debris, rising water, rain/snow controls, local fog, wind, tree sway, day/night and lightning.
-- [Batch 3 — Interactive world systems](BATCH_03_INTERACTIVE_WORLD.md): hinge doors, key inventory and locks, pressure plates, breakable props, moving platforms, levers, elevators, collectibles, checkpoints and timed courses.
+- [Batch 3 — Interactive world systems](BATCH_03_INTERACTIVE_WORLD.md): hinge doors, key inventory and locks, pressure plates, breakable props, moving platforms, levers, elevators, collectibles, checkpoints and timed courses.\n- [Batch 4 — Photon multiplayer interactions](BATCH_04_PHOTON_INTERACTIONS.md): shared doors, switches, buttons, moving platform state, collectibles, networked effects, room roster, join/leave feed and avatar emotes.
 
 A **Starter** entry has a source file in Runtime. Read its batch guide for component setup, Inspector configuration and troubleshooting. Starter means an initial reusable implementation; test it in your own scene and adapt it before shipping.
 
