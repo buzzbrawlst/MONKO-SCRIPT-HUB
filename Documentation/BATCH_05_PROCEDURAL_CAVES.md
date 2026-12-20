@@ -1,6 +1,6 @@
 # Batch 5 — Procedural Cave Generation
 
-A seeded runtime cave generator for Unity 6. It creates a main passage and branching tunnels, then builds a single interior wall mesh and optional MeshCollider. The generated passage network is suitable as a starting point for GorillaLocomotion-style exploration.
+A seeded runtime cave generator for Unity 6. The expanded layout is roughly five times the original route length, with wide branching passages, large open chambers, generated underground water pools and cyan pool lighting. It builds an interior wall mesh and optional MeshCollider for GorillaLocomotion-style exploration.
 
 ## Files
 
@@ -25,7 +25,7 @@ No Photon PUN 2 or GorillaLocomotion API is required by this generator. It creat
 | Setting | What it changes |
 |---|---|
 | Seed | Same seed and settings produce the same layout. Change it for a different cave. |
-| Main Tunnel Segments | Number of connected sections in the main passage. |
+| Main Tunnel Segments | Number of connected sections in the main passage. |\n| Chamber Count | Number of large open caverns added along the main route. |\n| Chamber Radius | Approximate radius of each open cavern. |\n| Chamber Vertical Variation | How far chamber centres can shift above/below the route. |\n| Generate Water Pools | Adds a shallow water surface and cyan point light in each generated chamber. |\n| Water Height In Chamber | Controls the water surface height relative to the chamber. |\n| Water Colour | Tint and transparency of generated water. |\n| Water Material | Optional custom material; leave empty to create a simple transparent material. |
 | Branch Count | Number of side passages to grow from the main route. |
 | Branch Segments | Length of each branch, measured in sections. |
 | Segment Length | Approximate distance between path points. |
@@ -41,7 +41,7 @@ No Photon PUN 2 or GorillaLocomotion API is required by this generator. It creat
 
 ## Example configuration
 
-For a medium exploration cave, try:
+The default preset is now a large exploration layout: 26 main sections at 12 units each (about 312 units of main route), 8 branches, 5 open chambers and water pools. The old route was about 70 units, so the new main route is approximately 4.5 times longer; the overall playable area grows further through the branches and chambers. Use this preset as a starting point:
 
 - Seed: `7421`
 - Main Tunnel Segments: `16`
@@ -52,7 +52,7 @@ For a medium exploration cave, try:
 - Branch Radius: `2.5`
 - Voxel Size: `0.8`
 
-To make a tighter horror cave, reduce the radii to around 2–2.5 and use more branches. To make a large social/exploration cave, increase the main radius and segment count.
+To make a tighter horror cave, reduce the radii to around 2–2.5 and use more branches. To make a large social/exploration cave, increase the main radius and segment count. Increase Chamber Count/Radius for more open areas, or disable Generate Water Pools if you want dry caverns.
 
 ## Changing the namespace for your own project
 
@@ -78,7 +78,7 @@ You can keep that namespace, or rename it to one used by your project, for examp
 
 The namespace does not need to match the folder name. If you remove the namespace wrapper entirely, remove or update all references to it too.
 
-## How the generator works
+## Expanded cave layout and water\n\nThe generator adds spherical chamber volumes to the same scalar field as the tunnels, so the walls open into large connected rooms. Each chamber can receive a circular water surface and a cyan point light. Water is decorative only: it has no swimming, buoyancy, ripple simulation, sound or underwater post-processing. Assign a custom transparent material through **Water Material** if your render pipeline needs a specific shader setup.\n\nThe default scale is much larger than the original. Because the mesh samples a 3D volume, a five-times-longer cave can use substantially more memory and CPU even when the voxel size is increased. Test generation time and headset performance early; for production, consider editor-time baking and chunked meshes.\n\n## How the generator works
 
 It creates a deterministic network of rounded tunnel segments from the seed. A 3D scalar field represents the walkable empty space. Marching tetrahedra extracts the boundary of that space into a mesh. Because the tunnel segments are combined into one field, branch passages join the main passage rather than being separate disconnected tube objects.
 
@@ -88,8 +88,8 @@ The first passage is clipped at the mesh boundary to form an entrance. The far e
 
 - This is runtime mesh generation, not an editor-time cave painting tool.
 - Generation can take a few seconds on slower VR hardware. Generate once at scene startup or bake/save the resulting mesh in an editor workflow for production.
-- Lower **Voxel Size** means more detail but substantially more CPU time, memory and mesh triangles. Start around 0.9–1.2.
-- The generator creates cave walls and collision, not rocks, stalactites, props, lighting, water, navmesh or decorations. Add those separately.
+- Lower **Voxel Size** means more detail but substantially more CPU time, memory and mesh triangles. With the expanded layout, start around 1.5–2.0. Smaller values create more geometry and take longer to generate.
+- The generator creates cave walls/collision, broad cavern chambers, simple flat water pools and cyan pool lights. It does not generate realistic flowing water, underwater swimming physics, rocks, stalactites, props, NavMesh or cave decorations; those need separate systems.
 - The output is local geometry. It is not automatically synchronised by Photon. For multiplayer, generate from identical settings/seed on every client or generate once and distribute a baked asset; do not send the full mesh over RPC.
 - The generated mesh is one surface. Very large caves may need multiple chunks to stay within VR performance budgets.
 - This code has been source-reviewed but has not been compiled or play-tested inside Unity in this environment. Test it in a small scene before using it in your main map.
