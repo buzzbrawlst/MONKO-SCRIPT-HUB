@@ -8,18 +8,18 @@ namespace Monko.ScriptHub
     public sealed class PunEmoteSync : MonoBehaviourPun
     {
         [SerializeField] private Animator avatarAnimator;
-        [SerializeField] private string[] allowedTriggers;
+        [SerializeField] private string[] allowedTriggers = System.Array.Empty<string>();
 
         public void PlayEmote(int emoteIndex)
         {
-            if (!PhotonNetwork.InRoom || emoteIndex < 0 || emoteIndex >= allowedTriggers.Length) return;
+            if (!PhotonNetwork.InRoom || allowedTriggers == null || emoteIndex < 0 || emoteIndex >= allowedTriggers.Length) return;
             photonView.RPC(nameof(PlayEmoteForAll), RpcTarget.All, emoteIndex);
         }
 
         [PunRPC]
         private void PlayEmoteForAll(int emoteIndex)
         {
-            if (avatarAnimator == null || emoteIndex < 0 || emoteIndex >= allowedTriggers.Length) return;
+            if (avatarAnimator == null || allowedTriggers == null || emoteIndex < 0 || emoteIndex >= allowedTriggers.Length) return;
             string trigger = allowedTriggers[emoteIndex];
             if (!string.IsNullOrEmpty(trigger)) avatarAnimator.SetTrigger(trigger);
         }
