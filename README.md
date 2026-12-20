@@ -39,6 +39,10 @@ PUN 2 handles networking. MONKO modules do not create a second networking layer.
 | NetworkAvatarPoseSync | Synchronises remote avatar root, head and hand poses |
 | PunGrabbable | Ownership-based shared object grabbing and throwing |
 | PunPlayerNameplate | Displays the Photon player's nickname above their avatar |
+| PunPlayerColourSync | Syncs avatar colour through Photon Custom Properties |
+| PunTagVisuals | Broadcasts tag feedback particles and indicators |
+
+See [the 110-feature catalogue](Documentation/FEATURE_CATALOGUE.md) for the planned feature roadmap.
 
 ## Setup
 
@@ -56,6 +60,7 @@ PUN 2 handles networking. MONKO modules do not create a second networking layer.
 - PUN 2 synchronises network state; it does not make arbitrary Unity physics deterministic.
 - Networked grabbing requires a PhotonView and an ownership-transfer mode that permits transfer.
 - Test with two clients before using modules in a live game.
+- Photon lists PUN 2 as a maintenance/LTS product; existing projects continue to work, but Photon recommends considering Fusion or Quantum for new projects.
 
 ## License
 
