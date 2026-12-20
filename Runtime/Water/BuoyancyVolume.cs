@@ -10,8 +10,6 @@ namespace Monko.Water
         [Min(0f)] public float buoyancyStrength = 1.15f;
         [Min(0f)] public float waterDrag = 1.5f;
         [Min(0f)] public float angularDrag = 1f;
-        [Range(1, 5)] public int samplePoints = 3;
-
         private readonly HashSet<Rigidbody> bodies = new HashSet<Rigidbody>();
         private BoxCollider waterBox;
 
@@ -41,12 +39,11 @@ namespace Monko.Water
 
         private void ApplyBuoyancy(Rigidbody body)
         {
-            Bounds bounds = body.GetComponent<Collider>() != null
-                ? body.GetComponent<Collider>().bounds
+            Collider bodyCollider = body.GetComponent<Collider>();
+            Bounds bounds = bodyCollider != null
+                ? bodyCollider.bounds
                 : new Bounds(body.worldCenterOfMass, Vector3.one * 0.5f);
 
-            Vector3 localTop = transform.InverseTransformPoint(bounds.max);
-            Vector3 localBottom = transform.InverseTransformPoint(bounds.min);
             Vector3 localWaterTop = waterBox.center + Vector3.Scale(waterBox.size, Vector3.up) * 0.5f;
             float waterY = transform.TransformPoint(localWaterTop).y;
             float submerged = Mathf.Clamp01((waterY - bounds.min.y) / Mathf.Max(0.01f, bounds.size.y));
