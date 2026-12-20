@@ -8,21 +8,21 @@ Multiplayer entries use Photon PUN 2 where shared state is required. Purely loca
 
 ## Horror and creatures
 
-1. **Planned** — Creature patrol routes
-2. **Planned** — Creature chase state machine
-3. **Planned** — Hearing and sound investigation
-4. **Planned** — Vision cone detection
-5. **Planned** — Search last-known-player position
-6. **Planned** — Hiding spot interaction
-7. **Planned** — Randomised scare director
-8. **Planned** — Fake silhouette events
+1. **Starter** — Creature patrol routes
+2. **Starter** — Creature chase state machine
+3. **Starter** — Hearing and sound investigation
+4. **Starter** — Vision cone detection
+5. **Starter** — Search last-known-player position
+6. **Starter** — Hiding spot interaction
+7. **Starter** — Randomised scare director
+8. **Starter** — Fake silhouette events
 9. **Planned** — Vent traversal
 10. **Planned** — Difficulty director
-11. **Planned** — Creature spawn director
-12. **Planned** — Footstep clue system
-13. **Planned** — Proximity tension audio
+11. **Starter** — Creature spawn director
+12. **Starter** — Footstep clue system
+13. **Starter** — Proximity tension audio
 14. **Planned** — Environmental scare triggers
-15. **Planned** — Creature animation parameter driver
+15. **Starter** — Creature animation parameter driver
 
 ## GorillaLocomotion movement and surfaces
 
@@ -100,7 +100,7 @@ Multiplayer entries use Photon PUN 2 where shared state is required. Purely loca
 
 76. **Starter** — Network avatar head and hand pose sync
 77. **Starter** — Photon player nameplate
-78. **Planned** — Player colour custom properties
+78. **Starter** — Player colour custom properties
 79. **Planned** — Cosmetic visual synchronisation
 80. **Planned** — Emote synchronisation
 81. **Planned** — Speaking indicator visual
