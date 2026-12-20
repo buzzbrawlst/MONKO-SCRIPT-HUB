@@ -13,6 +13,9 @@ namespace Monko.Water
         public UnityEvent onRiseComplete;
 
         private Coroutine running;
+        private Vector3 initialPosition;
+
+        private void Awake() => initialPosition = transform.position;
 
         public void BeginRise()
         {
@@ -24,6 +27,7 @@ namespace Monko.Water
         {
             if (running != null) StopCoroutine(running);
             running = null;
+            transform.position = initialPosition;
         }
 
         private IEnumerator RiseRoutine()
