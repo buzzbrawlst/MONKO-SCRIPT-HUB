@@ -129,8 +129,9 @@ namespace Monko.Generation
             }
 
             List<Vector3> vertices = new List<Vector3>();
+            List<Vector3> normals = new List<Vector3>();
             List<int> triangles = new List<int>();
-            BuildSurface(field, min, resolution, sx, sy, sz, segments, vertices, triangles);
+            BuildSurface(field, min, resolution, sx, sy, sz, segments, vertices, normals, triangles);
 
             if (vertices.Count == 0)
             {
@@ -142,8 +143,8 @@ namespace Monko.Generation
             mesh.name = "Generated Cave";
             mesh.indexFormat = vertices.Count > 65000 ? IndexFormat.UInt32 : IndexFormat.UInt16;
             mesh.SetVertices(vertices);
+            mesh.SetNormals(normals);
             mesh.SetTriangles(triangles, 0);
-            mesh.RecalculateNormals();
             mesh.RecalculateBounds();
 
             MeshFilter filter = GetComponent<MeshFilter>();
@@ -304,13 +305,14 @@ namespace Monko.Generation
         }
 
         private void BuildSurface(float[] field, Vector3 min, float resolution, int sx, int sy, int sz,
-            List<TunnelSegment> segments, List<Vector3> vertices, List<int> triangles)
+            List<TunnelSegment> segments, List<Vector3> vertices, List<Vector3> normals, List<int> triangles)
         {
             Vector3[] cubePoints = new Vector3[8];
             float[] cubeValues = new float[8];
             Vector3[] tetraPoints = new Vector3[4];
             float[] tetraValues = new float[4];
             Vector3[] intersections = new Vector3[4];
+            float[] intersectionAngles = new float[4];
 
             for (int z = 0; z < sz - 1; z++)
             {
@@ -336,7 +338,7 @@ namespace Monko.Generation
                                 tetraValues[corner] = cubeValues[cubeIndex];
                             }
 
-                            PolygoniseTetra(tetraPoints, tetraValues, intersections, min, resolution, segments, vertices, triangles);
+                            PolygoniseTetra(tetraPoints, tetraValues, intersections, intersectionAngles, resolution, segments, vertices, normals, triangles);
                         }
                     }
                 }
@@ -351,8 +353,8 @@ namespace Monko.Generation
         }
 
         private static void PolygoniseTetra(Vector3[] points, float[] values, Vector3[] intersections,
-            Vector3 min, float resolution, List<TunnelSegment> segments,
-            List<Vector3> vertices, List<int> triangles)
+            float[] intersectionAngles, float resolution, List<TunnelSegment> segments,
+            List<Vector3> vertices, List<Vector3> normals, List<int> triangles)
         {
             int count = 0;
             for (int edge = 0; edge < 6; edge++)
@@ -387,24 +389,35 @@ namespace Monko.Generation
                 axis.Normalize();
                 Vector3 secondAxis = Vector3.Cross(normal, axis).normalized;
 
-                Array.Sort(intersections, 0, 4, Comparer<Vector3>.Create((left, right) =>
-                {
-                    float leftAngle = Mathf.Atan2(Vector3.Dot(left - centre, secondAxis), Vector3.Dot(left - centre, axis));
-                    float rightAngle = Mathf.Atan2(Vector3.Dot(right - centre, secondAxis), Vector3.Dot(right - centre, axis));
-                    return leftAngle.CompareTo(rightAngle);
-                }));
+                for (int i = 0; i < 4; i++)
+                    intersectionAngles[i] = Mathf.Atan2(Vector3.Dot(intersections[i] - centre, secondAxis), Vector3.Dot(intersections[i] - centre, axis));
 
-                AddOrientedTriangle(intersections[0], intersections[1], intersections[2], resolution, segments, vertices, triangles);
-                AddOrientedTriangle(intersections[0], intersections[2], intersections[3], resolution, segments, vertices, triangles);
+                for (int i = 1; i < 4; i++)
+                {
+                    Vector3 point = intersections[i];
+                    float angle = intersectionAngles[i];
+                    int j = i - 1;
+                    while (j >= 0 && intersectionAngles[j] > angle)
+                    {
+                        intersections[j + 1] = intersections[j];
+                        intersectionAngles[j + 1] = intersectionAngles[j];
+                        j--;
+                    }
+                    intersections[j + 1] = point;
+                    intersectionAngles[j + 1] = angle;
+                }
+
+                AddOrientedTriangle(intersections[0], intersections[1], intersections[2], resolution, segments, vertices, normals, triangles);
+                AddOrientedTriangle(intersections[0], intersections[2], intersections[3], resolution, segments, vertices, normals, triangles);
             }
             else
             {
-                AddOrientedTriangle(intersections[0], intersections[1], intersections[2], resolution, segments, vertices, triangles);
+                AddOrientedTriangle(intersections[0], intersections[1], intersections[2], resolution, segments, vertices, normals, triangles);
             }
         }
 
         private static void AddOrientedTriangle(Vector3 a, Vector3 b, Vector3 c, float resolution,
-            List<TunnelSegment> segments, List<Vector3> vertices, List<int> triangles)
+            List<TunnelSegment> segments, List<Vector3> vertices, List<Vector3> normals, List<int> triangles)
         {
             Vector3 centre = (a + b + c) / 3f;
             Vector3 inward = EstimateGradient(centre, resolution, segments);
@@ -419,6 +432,10 @@ namespace Monko.Generation
             vertices.Add(a);
             vertices.Add(b);
             vertices.Add(c);
+            Vector3 smoothNormal = inward.sqrMagnitude > 0.0001f ? inward.normalized : Vector3.up;
+            normals.Add(smoothNormal);
+            normals.Add(smoothNormal);
+            normals.Add(smoothNormal);
             triangles.Add(start);
             triangles.Add(start + 1);
             triangles.Add(start + 2);
