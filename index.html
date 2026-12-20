@@ -24,7 +24,7 @@ a{color:inherit;text-decoration:none}.shell{max-width:1440px;margin:auto;padding
 <div class="shell">
 <header class="top">
  <a class="brand" href="./"><span class="mark">M</span><span>MONKO SCRIPT HUB</span></a>
- <nav class="toplinks"><a href="https://github.com/buzzbrawlst/MONKO-SCRIPT-HUB">GitHub ↗</a><a href="Documentation/SETUP.md">Setup guide</a><a href="Documentation/FEATURE_CATALOGUE.md">Roadmap</a><a href="Documentation/BATCH_01_HORROR_AI.md">Batch 1 guide</a><a href="Documentation/BATCH_02_WATER_WEATHER.md">Batch 2 guide</a></nav>
+ <nav class="toplinks"><a href="https://github.com/buzzbrawlst/MONKO-SCRIPT-HUB">GitHub ↗</a><a href="Documentation/SETUP.md">Setup guide</a><a href="Documentation/FEATURE_CATALOGUE.md">Roadmap</a><a href="Documentation/BATCH_01_HORROR_AI.md">Batch 1 guide</a><a href="Documentation/BATCH_02_WATER_WEATHER.md">Batch 2 guide</a><a href="Documentation/BATCH_03_INTERACTIVE_WORLD.md">Batch 3 guide</a></nav>
 </header>
 <section class="hero">
  <div class="eyebrow">Unity 6 · GorillaLocomotion · Photon PUN 2</div>
@@ -100,26 +100,26 @@ const features = [
 ["Ambient zone mixer","Planned","Audio","Blend environment audio by zone."]
 ]],
 ["Interactive World",[
-["Physics door","Planned","Interaction","Open a door through physical interaction."],
-["Key and lock interaction","Planned","Interaction","Unlock doors with collected keys."],
-["Pressure plate","Planned","Interaction","Activate mechanisms when weighted or touched."],
+["Physics door","Starter","Interaction","Smooth hinge-style door with open/close events.","Runtime/Interactions/PhysicsDoor.cs"],
+["Key and lock interaction","Starter","Interaction","Collect key IDs and unlock matching locks.","Runtime/Interactions/KeyLock.cs"],
+["Pressure plate","Starter","Interaction","Fire press/release events while colliders overlap.","Runtime/Interactions/PressurePlate.cs"],
 ["Breakable glass","Planned","Physics","Swap intact glass for fragments and effects."],
-["Destructible prop","Planned","Physics","Damage and break selected world objects."],
+["Destructible prop","Starter","Physics","Damage a prop, spawn optional fragments and apply impulse.","Runtime/Interactions/BreakableProp.cs"],
 ["Physics bridge","Planned","Physics","Build a bridge with moving physics sections."],
 ["Swing bridge","Planned","Physics","Create a bridge that reacts to player movement."],
-["Moving platform","Planned","Physics","Move a platform between configured points."],
+["Moving platform","Starter","Physics","Move a platform between two authored transforms.","Runtime/Interactions/MovingPlatform.cs"],
 ["Rotating platform","Planned","Physics","Rotate a platform around a pivot."],
-["Lever and switch","Planned","Interaction","Trigger world events with levers and switches."],
+["Lever and switch","Starter","Interaction","Toggle a lever visual and invoke on/off events.","Runtime/Interactions/LeverSwitch.cs"],
 ["Pushable crate","Planned","Physics","Configure a movable physics crate."],
 ["Pull handle","Planned","Interaction","Interact with a handle using a hand anchor."],
-["Elevator controller","Planned","World","Call and operate an elevator."],
+["Elevator controller","Starter","World","Move an elevator platform to configured floor transforms.","Runtime/Interactions/ElevatorController.cs"],
 ["Hidden passage","Planned","World","Reveal a concealed doorway or wall."],
 ["Secret area detector","Planned","World","Track when a player discovers a hidden location."],
 ["Falling debris event","Planned","Physics","Trigger falling environmental objects."],
 ["Trap floor","Planned","Physics","Create a timed or pressure-activated floor trap."],
-["Collectible spawner","Planned","Gameplay","Spawn collectibles at configured locations."],
-["Checkpoint beacon","Planned","Gameplay","Save a player's course checkpoint."],
-["Timed course manager","Planned","Gameplay","Track start, finish and course time."]
+["Collectible pickup","Starter","Gameplay","Collect an item ID and amount through a trigger.","Runtime/Interactions/CollectibleItem.cs"],
+["Checkpoint beacon","Starter","Gameplay","Store a local checkpoint transform for your respawn system.","Runtime/Interactions/CheckpointBeacon.cs"],
+["Timed course manager","Starter","Gameplay","Track local course start, finish and elapsed time.","Runtime/Interactions/TimedCourseManager.cs"]
 ]],
 ["Audio & Atmosphere",[
 ["Random ambient sound","Planned","Audio","Play selected ambience at varied intervals."],
@@ -202,7 +202,19 @@ const implementedPaths = [
 "Runtime/Weather/WindZoneController.cs",
 "Runtime/Weather/TreeSway.cs",
 "Runtime/Weather/DayNightCycle.cs",
-"Runtime/Weather/LightningAndThunder.cs"
+"Runtime/Weather/LightningAndThunder.cs",
+"Runtime/Interactions/PhysicsDoor.cs",
+"Runtime/Interactions/KeyInventory.cs",
+"Runtime/Interactions/KeyPickup.cs",
+"Runtime/Interactions/KeyLock.cs",
+"Runtime/Interactions/PressurePlate.cs",
+"Runtime/Interactions/BreakableProp.cs",
+"Runtime/Interactions/MovingPlatform.cs",
+"Runtime/Interactions/LeverSwitch.cs",
+"Runtime/Interactions/ElevatorController.cs",
+"Runtime/Interactions/CollectibleItem.cs",
+"Runtime/Interactions/CheckpointBeacon.cs",
+"Runtime/Interactions/TimedCourseManager.cs"
 ];
 const all = features.flatMap(([category,items])=>items.map((item,index)=>({category,name:item[0],status:item[1],tag:item[2],description:item[3],path:item[4]||"",id:category+"-"+index})));
 const categoryBox=document.getElementById("categories"),cards=document.getElementById("cards"),search=document.getElementById("search"),status=document.getElementById("status"),sort=document.getElementById("sort");
