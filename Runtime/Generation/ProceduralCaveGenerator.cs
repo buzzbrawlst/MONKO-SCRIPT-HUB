@@ -432,10 +432,12 @@ namespace Monko.Generation
             vertices.Add(a);
             vertices.Add(b);
             vertices.Add(c);
-            Vector3 smoothNormal = inward.sqrMagnitude > 0.0001f ? inward.normalized : Vector3.up;
-            normals.Add(smoothNormal);
-            normals.Add(smoothNormal);
-            normals.Add(smoothNormal);
+            Vector3 normalA = EstimateGradient(a, resolution, segments);
+            Vector3 normalB = EstimateGradient(b, resolution, segments);
+            Vector3 normalC = EstimateGradient(c, resolution, segments);
+            normals.Add(normalA.sqrMagnitude > 0.0001f ? normalA.normalized : inward.normalized);
+            normals.Add(normalB.sqrMagnitude > 0.0001f ? normalB.normalized : inward.normalized);
+            normals.Add(normalC.sqrMagnitude > 0.0001f ? normalC.normalized : inward.normalized);
             triangles.Add(start);
             triangles.Add(start + 1);
             triangles.Add(start + 2);
