@@ -20,13 +20,60 @@ a{color:inherit;text-decoration:none}.shell{max-width:1440px;margin:auto;padding
 @media(max-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:720px){.shell{padding:18px 14px 45px}.top{margin-bottom:42px}.toplinks{gap:12px}.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;gap:6px;overflow:auto;white-space:nowrap;padding:9px}.sidehead,.hint{display:none}.catbtn{width:auto;flex:0 0 auto}.contentbox{padding:13px}.cards{grid-template-columns:1fr 1fr}}@media(max-width:460px){.cards{grid-template-columns:1fr}.toplinks a:nth-child(2){display:none}.hero p{font-size:14px}}
 .card{cursor:pointer}.card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.cardlink{border:0;background:transparent;font:inherit;cursor:pointer;padding:0}
 .modal-backdrop{position:fixed;inset:0;background:#05070bdc;backdrop-filter:blur(8px);z-index:50;display:none;align-items:center;justify-content:center;padding:20px}.modal-backdrop.open{display:flex}.modal{width:min(900px,100%);max-height:min(88vh,900px);overflow:auto;background:#10141d;border:1px solid #343d50;border-radius:18px;box-shadow:0 24px 90px #000a;padding:22px}.modal-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}.modal h2{margin:0 0 7px;font-size:22px}.modal-desc{color:var(--muted);margin:0 0 16px}.modal-actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.modal-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #343d50;background:#1a2130;color:#eaf0ff;border-radius:9px;padding:9px 12px;font:inherit;font-size:12px;cursor:pointer}.modal-btn.primary{background:#5545b8;border-color:#7768dd}.modal-close{font-size:20px;line-height:1;padding:7px 10px}.code-wrap{margin-top:18px;border:1px solid #293244;border-radius:12px;overflow:hidden}.code-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 13px;background:#171e2b;color:#9eabc0;font-size:12px}.code-wrap pre{margin:0;padding:16px;overflow:auto;max-height:48vh;background:#090d14;color:#d8e3f5;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre}.code-status{padding:18px;color:var(--muted);font-size:13px}.modal-note{font-size:11px;color:#8390a4;margin-top:10px}
+
+:root{--accent-user:#8b7cff;--card-columns:3;--card-pad:15px;--page-font:15px}
+body{font-size:var(--page-font)}
+.cards{grid-template-columns:repeat(var(--card-columns),minmax(0,1fr))}
+.card{padding:var(--card-pad);min-height:unset}
+.cardtop .cardtools{display:flex;align-items:center;gap:7px}
+.favorite-btn{border:1px solid var(--line);background:#1b2230;color:#9ca9bd;border-radius:8px;width:31px;height:29px;cursor:pointer;font-size:16px}
+.favorite-btn.active{color:#ffd36a;border-color:#8c7136;background:#3b301b}
+.tutorial{margin-top:13px;border-top:1px solid var(--line);padding-top:10px}
+.tutorial summary{cursor:pointer;list-style:none;color:#c8c1ff;font-size:11px;font-weight:750;display:flex;justify-content:space-between;gap:8px}
+.tutorial summary::-webkit-details-marker{display:none}
+.tutorial summary:after{content:"＋";color:var(--muted)}
+.tutorial[open] summary:after{content:"−"}
+.tutorial-body{padding:9px 0 2px;color:#aeb8c8;font-size:11px}
+.tutorial-body ol{margin:7px 0 8px;padding-left:18px}
+.tutorial-body li{margin:5px 0}
+.tutorial-body code{color:#c8c1ff;overflow-wrap:anywhere}
+.tutorial-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.tutorial-links a{color:#a9cfff;font-size:11px}
+.toolbar .toolbar-btn{height:48px;border:1px solid var(--line);background:var(--panel);color:white;border-radius:13px;padding:0 14px;font:inherit;cursor:pointer}
+.toolbar .toolbar-btn.active{border-color:var(--accent-user);background:#292344;color:#fff}
+.settings-backdrop{position:fixed;inset:0;background:#05070bdc;backdrop-filter:blur(8px);z-index:60;display:none;align-items:center;justify-content:center;padding:18px}
+.settings-backdrop.open{display:flex}
+.settings-panel{width:min(560px,100%);max-height:88vh;overflow:auto;background:#10141d;border:1px solid #343d50;border-radius:18px;padding:22px;box-shadow:0 24px 90px #000a}
+.settings-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
+.settings-head h2{margin:0;font-size:21px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}
+.setting-row label{font-size:13px;color:#dce4f2}
+.setting-row small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.setting-row select,.setting-row input[type=color]{background:#1a2130;color:white;border:1px solid #343d50;border-radius:8px;padding:8px;font:inherit;min-width:120px}
+.setting-row input[type=color]{width:54px;height:36px;padding:3px}
+.setting-row input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent-user)}
+.settings-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.settings-actions button{border:1px solid #343d50;background:#1a2130;color:#eaf0ff;border-radius:9px;padding:9px 12px;cursor:pointer;font:inherit;font-size:12px}
+body[data-theme=light]{--bg:#eef1f7;--panel:#fff;--panel2:#e4e9f2;--line:#d4dbe7;--text:#182033;--muted:#5f6b80;color:var(--text);background:radial-gradient(ellipse at 50% -20%,#d9d3ff 0,transparent 42%),var(--bg)}
+body[data-theme=light] .sidebar,body[data-theme=light] .contentbox{background:#ffffffdd}
+body[data-theme=light] .card{background:linear-gradient(145deg,#fff,#f3f5fa)}
+body[data-theme=light] .card h3,body[data-theme=light] .modal h2,body[data-theme=light] .settings-head h2{color:#182033}
+body[data-theme=light] .select,body[data-theme=light] .toolbar .toolbar-btn,body[data-theme=light] .search input{color:#182033;background:#fff}
+body[data-theme=light] .setting-row label{color:#263148}
+body[data-theme=light] .settings-panel,body[data-theme=light] .modal{background:#f8f9fc;color:#182033}
+body[data-theme=light] .tutorial-body{color:#4d5a70}
+body[data-theme=light] .favorite-btn{background:#fff}
+@media(max-width:1000px){.cards{grid-template-columns:repeat(min(var(--card-columns),2),minmax(0,1fr))}}
+@media(max-width:720px){.cards{grid-template-columns:repeat(min(var(--card-columns),2),minmax(0,1fr))}}
+@media(max-width:460px){.cards{grid-template-columns:1fr}.toolbar .toolbar-btn{flex:1}}
+
 </style>
 </head>
 <body>
 <div class="shell">
 <header class="top">
  <a class="brand" href="./"><span class="mark">M</span><span>MONKO SCRIPT HUB</span></a>
- <nav class="toplinks"><a href="https://github.com/buzzbrawlst/MONKO-SCRIPT-HUB">GitHub ↗</a><a href="Documentation/SETUP.md">Setup guide</a><a href="Documentation/FEATURE_CATALOGUE.md">Roadmap</a><a href="Documentation/BATCH_01_HORROR_AI.md">Batch 1 guide</a><a href="Documentation/BATCH_02_WATER_WEATHER.md">Batch 2 guide</a><a href="Documentation/BATCH_03_INTERACTIVE_WORLD.md">Batch 3 guide</a><a href="Documentation/BATCH_04_PHOTON_INTERACTIONS.md">Batch 4 guide</a></nav>
+ <nav class="toplinks"><a href="https://github.com/buzzbrawlst/MONKO-SCRIPT-HUB">GitHub ↗</a><a href="Documentation/SETUP.md">Setup guide</a><a href="Documentation/FEATURE_CATALOGUE.md">Roadmap</a><a href="Documentation/BATCH_01_HORROR_AI.md">Batch 1 guide</a><a href="Documentation/BATCH_02_WATER_WEATHER.md">Batch 2 guide</a><a href="Documentation/BATCH_03_INTERACTIVE_WORLD.md">Batch 3 guide</a><a href="Documentation/BATCH_04_PHOTON_INTERACTIONS.md">Batch 4 guide</a><button class="toolbar-btn" id="openSettingsTop" type="button">⚙ Settings</button></nav>
 </header>
 <section class="hero">
  <div class="eyebrow">Unity 6 · GorillaLocomotion · Photon PUN 2</div>
@@ -37,7 +84,7 @@ a{color:inherit;text-decoration:none}.shell{max-width:1440px;margin:auto;padding
 <div class="toolbar">
  <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search scripts, features or keywords…" autocomplete="off"></label>
  <select class="select" id="status"><option value="all">All statuses</option><option value="implemented">Starter scripts</option><option value="planned">Planned features</option></select>
- <select class="select" id="sort"><option value="default">Default order</option><option value="az">A–Z</option><option value="za">Z–A</option></select>
+ <select class="select" id="sort"><option value="default">Default order</option><option value="az">A–Z</option><option value="za">Z–A</option></select><button class="toolbar-btn" id="favouritesOnly" type="button" aria-pressed="false">☆ Favourites</button><button class="toolbar-btn" id="openSettings" type="button">⚙ Settings</button>
 </div>
 <div class="layout">
  <aside class="sidebar"><div class="sidehead">CATEGORIES</div><div id="categories"></div><div class="hint">Pick a category to filter the library.</div></aside>
@@ -46,7 +93,14 @@ a{color:inherit;text-decoration:none}.shell{max-width:1440px;margin:auto;padding
   <section class="cards" id="cards" aria-live="polite"></section>
  </main>
 </div>
-<div class="modal-backdrop" id="featureModal" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="eyebrow" id="modalCategory">FEATURE DETAILS</div><h2 id="modalTitle">Feature</h2></div><button class="modal-btn modal-close" id="modalClose" aria-label="Close dialog">✕</button></div><p class="modal-desc" id="modalDescription"></p><div class="modal-actions" id="modalActions"></div><div class="code-wrap" id="codeWrap" hidden><div class="code-head"><span id="codeFilename">C# SOURCE</span><button class="modal-btn" id="copyCode">Copy code</button></div><pre><code id="codeContent"></code></pre></div><div class="code-status" id="codeStatus">Select a feature to view its source and setup guide.</div><p class="modal-note">Source is loaded from this public GitHub repository. The setup guide explains required components and Inspector configuration.</p></section></div><div class="footer"><span>MONKO SCRIPT HUB · Community toolkit</span><span>Unity 6 + Photon PUN 2 · Feature availability may change</span></div>
+<div class="modal-backdrop" id="featureModal" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="eyebrow" id="modalCategory">FEATURE DETAILS</div><h2 id="modalTitle">Feature</h2></div><button class="modal-btn modal-close" id="modalClose" aria-label="Close dialog">✕</button></div><p class="modal-desc" id="modalDescription"></p><div class="modal-actions" id="modalActions"></div><div class="code-wrap" id="codeWrap" hidden><div class="code-head"><span id="codeFilename">C# SOURCE</span><button class="modal-btn" id="copyCode">Copy code</button></div><pre><code id="codeContent"></code></pre></div><div class="code-status" id="codeStatus">Select a feature to view its source and setup guide.</div><p class="modal-note">Source is loaded from this public GitHub repository. The setup guide explains required components and Inspector configuration.</p></section></div><div class="settings-backdrop" id="settingsModal" aria-hidden="true"><section class="settings-panel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><div class="settings-head"><div><div class="eyebrow">YOUR LIBRARY</div><h2 id="settingsTitle">Page settings</h2></div><button class="modal-btn modal-close" id="settingsClose" aria-label="Close settings">✕</button></div>
+<div class="setting-row"><div><label for="settingTheme">Appearance</label><small>Switch between dark and light mode.</small></div><select id="settingTheme"><option value="dark">Dark</option><option value="light">Light</option></select></div>
+<div class="setting-row"><div><label for="settingAccent">Accent colour</label><small>Change the highlight colour across the page.</small></div><input id="settingAccent" type="color" value="#8b7cff"></div>
+<div class="setting-row"><div><label for="settingColumns">Card columns</label><small>Choose how many cards fit across the page.</small></div><select id="settingColumns"><option value="2">2 columns</option><option value="3">3 columns</option><option value="4">4 columns</option></select></div>
+<div class="setting-row"><div><label for="settingDensity">Card spacing</label><small>Choose compact or comfortable cards.</small></div><select id="settingDensity"><option value="comfortable">Comfortable</option><option value="compact">Compact</option></select></div>
+<div class="setting-row"><div><label for="settingFont">Text size</label><small>Adjust the overall page text size.</small></div><select id="settingFont"><option value="14">Small</option><option value="15">Default</option><option value="17">Large</option></select></div>
+<div class="setting-row"><div><label for="settingTutorials">Expand card tutorials</label><small>Show the setup steps open on every card.</small></div><input id="settingTutorials" type="checkbox" checked></div>
+<div class="settings-actions"><button id="resetSettings" type="button">Reset settings</button><button id="clearFavourites" type="button">Clear favourites</button><button id="exportPreferences" type="button">Export preferences</button></div><p class="modal-note">Favourites and display preferences are saved in this browser on this website. They are not synced to other devices.</p></section></div><div class="footer"><span>MONKO SCRIPT HUB · Community toolkit</span><span>Unity 6 + Photon PUN 2 · Feature availability may change</span></div>
 </div>
 <script>
 const features = [
@@ -251,13 +305,14 @@ function makeCategories(){
 }
 function render(){
  const q=search.value.trim().toLowerCase(),st=status.value;
- let list=all.filter(x=>(active==="All"||x.category===active)&&(st==="all"||(st==="implemented"?x.status==="Starter":x.status==="Planned"))&&(!q||(x.name+" "+x.category+" "+x.tag+" "+x.description).toLowerCase().includes(q)));
+ let list=all.filter(x=>(active==="All"||x.category===active)&&(st==="all"||(st==="implemented"?x.status==="Starter":x.status==="Planned"))&&(!q||(x.name+" "+x.category+" "+x.tag+" "+x.description).toLowerCase().includes(q))&&(!favouritesOnly||favourites.includes(x.id)));
  if(sort.value==="az")list.sort((a,b)=>a.name.localeCompare(b.name));
  if(sort.value==="za")list.sort((a,b)=>b.name.localeCompare(a.name));
- document.getElementById("heading").textContent=active==="All"?"All features":active;
+ document.getElementById("heading").textContent=favouritesOnly?"Favourites":(active==="All"?"All features":active);
  document.getElementById("resultCount").textContent=list.length+" of "+all.length+" features";
- cards.innerHTML=list.length?list.map((x)=>'<article class="card" role="button" tabindex="0" data-feature-index="'+all.indexOf(x)+'" aria-label="Open '+x.name+' details"><div class="cardtop"><span class="number">'+String(all.indexOf(x)+1).padStart(3,"0")+'</span><span class="badge '+(x.status==="Starter"?"implemented":"planned")+'">'+(x.status==="Starter"?"STARTER SCRIPT":"PLANNED")+'</span></div><h3>'+x.name+'</h3><p>'+x.description+'</p><div class="cardfoot"><span class="tag">'+x.tag+'</span><span class="cardlink">'+(x.path?"View tutorial & code ↗":"View details ↗")+'</span></div></article>').join(""):'<div class="empty">No matching features. Try another search or category.</div>';
+ cards.innerHTML=list.length?list.map(x=>{const index=all.indexOf(x),fav=favourites.includes(x.id),steps=buildTutorial(x);return '<article class="card" tabindex="0" data-feature-index="'+index+'" aria-label="Open '+escapeHTML(x.name)+' details"><div class="cardtop"><span class="number">'+String(index+1).padStart(3,"0")+'</span><div class="cardtools"><span class="badge '+(x.status==="Starter"?"implemented":"planned")+'">'+(x.status==="Starter"?"STARTER SCRIPT":"PLANNED")+'</span><button class="favorite-btn '+(fav?"active":"")+'" type="button" data-favourite="'+x.id+'" aria-label="'+(fav?"Remove from":"Add to")+' favourites" aria-pressed="'+fav+'">'+(fav?"★":"☆")+'</button></div></div><h3>'+escapeHTML(x.name)+'</h3><p>'+escapeHTML(x.description)+'</p><div class="cardfoot"><span class="tag">'+escapeHTML(x.tag)+'</span><span class="cardlink">'+(x.path?"View source ↗":"View details ↗")+'</span></div><details class="tutorial" '+(preferences.tutorialsExpanded?"open":"")+'><summary>Quick setup tutorial</summary><div class="tutorial-body">'+steps+'</div></details></article>';}).join(""):'<div class="empty">'+(favouritesOnly?"No favourites yet. Tap ☆ on any feature card to save it.":"No matching features. Try another search or category.")+'</div>';
 }
+
 const modal=document.getElementById("featureModal");
 const modalClose=document.getElementById("modalClose");
 const modalTitle=document.getElementById("modalTitle");
@@ -299,12 +354,74 @@ function openFeature(index){
  }
  modal.classList.add("open");modal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";modalClose.focus();
 }
-cards.addEventListener("click",event=>{const card=event.target.closest("[data-feature-index]");if(card)openFeature(Number(card.dataset.featureIndex));});
-cards.addEventListener("keydown",event=>{const card=event.target.closest("[data-feature-index]");if(card&&(event.key==="Enter"||event.key===" ")){event.preventDefault();openFeature(Number(card.dataset.featureIndex));}});
+cards.addEventListener("click",event=>{const fav=event.target.closest("[data-favourite]");if(fav){event.stopPropagation();toggleFavourite(fav.dataset.favourite);return;}if(event.target.closest("details,summary,a,button"))return;const card=event.target.closest("[data-feature-index]");if(card)openFeature(Number(card.dataset.featureIndex));});
+cards.addEventListener("keydown",event=>{const card=event.target.closest("[data-feature-index]");if(card&&event.target===card&&(event.key==="Enter"||event.key===" ")){event.preventDefault();openFeature(Number(card.dataset.featureIndex));}});
 modalClose.addEventListener("click",closeFeatureModal);
 modal.addEventListener("click",event=>{if(event.target===modal)closeFeatureModal();});
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&modal.classList.contains("open"))closeFeatureModal();});
 copyCode.addEventListener("click",async()=>{if(!activeCode)return;try{await navigator.clipboard.writeText(activeCode);copyCode.textContent="Copied!";}catch{copyCode.textContent="Copy unavailable";}setTimeout(()=>copyCode.textContent="Copy code",1400);});
+
+
+const PREF_KEY="monko-script-hub-preferences-v1",FAV_KEY="monko-script-hub-favourites-v1";
+const defaults={theme:"dark",accent:"#8b7cff",columns:"3",density:"comfortable",font:"15",tutorialsExpanded:true};
+function loadJSON(key,fallback){try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback;}catch{return fallback;}}
+let preferences={...defaults,...loadJSON(PREF_KEY,{})};
+let favourites=loadJSON(FAV_KEY,[]);if(!Array.isArray(favourites))favourites=[];
+let favouritesOnly=false;
+function savePreferences(){try{localStorage.setItem(PREF_KEY,JSON.stringify(preferences));}catch{}}
+function saveFavourites(){try{localStorage.setItem(FAV_KEY,JSON.stringify(favourites));}catch{}}
+function applyPreferences(){
+ document.body.dataset.theme=preferences.theme==="light"?"light":"dark";
+ document.documentElement.style.setProperty("--accent-user",preferences.accent||defaults.accent);
+ document.documentElement.style.setProperty("--accent",preferences.accent||defaults.accent);
+ document.documentElement.style.setProperty("--card-columns",String(Math.max(2,Math.min(4,Number(preferences.columns)||3))));
+ document.documentElement.style.setProperty("--card-pad",preferences.density==="compact"?"10px":"15px");
+ document.documentElement.style.setProperty("--page-font",(Number(preferences.font)||15)+"px");
+ document.getElementById("settingTheme").value=preferences.theme;
+ document.getElementById("settingAccent").value=preferences.accent;
+ document.getElementById("settingColumns").value=preferences.columns;
+ document.getElementById("settingDensity").value=preferences.density;
+ document.getElementById("settingFont").value=preferences.font;
+ document.getElementById("settingTutorials").checked=!!preferences.tutorialsExpanded;
+}
+function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function guideForCard(feature){
+ if(feature.path?.includes("/Horror/")||feature.path?.includes("/Audio/"))return "Documentation/BATCH_01_HORROR_AI.md";
+ if(feature.path?.includes("/Water/")||feature.path?.includes("/Weather/"))return "Documentation/BATCH_02_WATER_WEATHER.md";
+ if(feature.path?.includes("/Interactions/"))return "Documentation/BATCH_03_INTERACTIVE_WORLD.md";
+ if(feature.path?.includes("/Multiplayer/")||feature.path?.includes("/Player/")||feature.path?.includes("/Visuals/"))return "Documentation/BATCH_04_PHOTON_INTERACTIONS.md";
+ return "Documentation/SETUP.md";
+}
+function buildTutorial(feature){
+ const guide=guideForCard(feature);
+ if(feature.status==="Starter"){
+  let steps=["Create or select the GameObject that should own this feature.","Add <code>"+escapeHTML(feature.path.split("/").pop())+"</code> as a component (or attach it to the relevant prefab).","Assign the component references in the Inspector, then follow the batch guide for exact settings.","Enter Play Mode and test the feature in a small test area before adding it to your full map."];
+  if(feature.category==="Horror & Creatures")steps[2]="For creature navigation, install AI Navigation, bake a NavMesh and assign the player/creature references required by the guide.";
+  if(feature.category==="Water & Environment")steps[2]="Assign the trigger/volume, Rigidbody, particle, audio or render Volume references this component uses; check the guide for exact fields.";
+  if(feature.category==="Interactive World")steps[2]="Set up the required collider, Rigidbody or target transforms, then connect any UnityEvents in the Inspector.";
+  if(feature.category==="Photon PUN 2 Multiplayer")steps[2]="Configure the required PhotonView and ownership settings. Add stream components to Observed Components only when the guide says they use Photon streaming.";
+  return '<div><strong>Component:</strong> <code>'+escapeHTML(feature.path)+'</code></div><ol>'+steps.map(x=>"<li>"+x+"</li>").join("")+'</ol><div class="tutorial-links"><a href="'+guide+'" target="_blank" rel="noopener">Full batch tutorial ↗</a><a href="https://github.com/buzzbrawlst/MONKO-SCRIPT-HUB/blob/main/'+feature.path+'" target="_blank" rel="noopener">C# source ↗</a></div>';
+ }
+ const steps=["Create an empty GameObject or prefab for the system in your test scene.","Plan the component references and scene objects described by this feature.","This entry is planned: there is no implemented C# component to attach yet. Check the roadmap for implementation status."];
+ return '<div><strong>Implementation guide · planned</strong></div><ol>'+steps.map(x=>"<li>"+x+"</li>").join("")+'</ol><div class="tutorial-links"><a href="Documentation/FEATURE_CATALOGUE.md" target="_blank" rel="noopener">Feature roadmap ↗</a><a href="'+guide+'" target="_blank" rel="noopener">Related setup guide ↗</a></div>';
+}
+function toggleFavourite(id){favourites=favourites.includes(id)?favourites.filter(x=>x!==id):[...favourites,id];saveFavourites();render();}
+const settingsModal=document.getElementById("settingsModal");
+function openSettings(){settingsModal.classList.add("open");settingsModal.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";document.getElementById("settingsClose").focus();}
+function closeSettings(){settingsModal.classList.remove("open");settingsModal.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+document.getElementById("openSettings").addEventListener("click",openSettings);
+document.getElementById("openSettingsTop").addEventListener("click",openSettings);
+document.getElementById("settingsClose").addEventListener("click",closeSettings);
+settingsModal.addEventListener("click",event=>{if(event.target===settingsModal)closeSettings();});
+document.addEventListener("keydown",event=>{if(event.key==="Escape"&&settingsModal.classList.contains("open"))closeSettings();});
+const settingMap={settingTheme:"theme",settingAccent:"accent",settingColumns:"columns",settingDensity:"density",settingFont:"font",settingTutorials:"tutorialsExpanded"};
+Object.entries(settingMap).forEach(([id,key])=>document.getElementById(id).addEventListener("change",event=>{preferences[key]=key==="tutorialsExpanded"?event.target.checked:event.target.value;savePreferences();applyPreferences();render();}));
+document.getElementById("resetSettings").addEventListener("click",()=>{preferences={...defaults};savePreferences();applyPreferences();render();});
+document.getElementById("clearFavourites").addEventListener("click",()=>{favourites=[];saveFavourites();favouritesOnly=false;updateFavouriteButton();render();});
+function updateFavouriteButton(){const b=document.getElementById("favouritesOnly");b.classList.toggle("active",favouritesOnly);b.setAttribute("aria-pressed",String(favouritesOnly));b.textContent=favouritesOnly?"★ Showing favourites":"☆ Favourites";}
+document.getElementById("favouritesOnly").addEventListener("click",()=>{favouritesOnly=!favouritesOnly;updateFavouriteButton();render();});
+document.getElementById("exportPreferences").addEventListener("click",()=>{const blob=new Blob([JSON.stringify({preferences,favourites},null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="monko-script-hub-preferences.json";a.click();URL.revokeObjectURL(url);});
+applyPreferences();updateFavouriteButton();
 
 search.addEventListener("input",render);status.addEventListener("change",render);sort.addEventListener("change",render);
 makeCategories();render();
