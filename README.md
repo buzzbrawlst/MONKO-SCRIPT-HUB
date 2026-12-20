@@ -20,10 +20,15 @@ The searchable web catalogue is in [`index.html`](index.html). To publish it wit
 ```
 MONKO-SCRIPT-HUB/
 ├── Runtime/
-│   ├── Player/
+│   ├── Audio/
+│   ├── Horror/
 │   ├── Interactions/
+│   ├── Player/
 │   └── Visuals/
 ├── Documentation/
+│   ├── BATCH_01_HORROR_AI.md
+│   ├── FEATURE_CATALOGUE.md
+│   └── SETUP.md
 └── Samples/
 ```
 
@@ -46,7 +51,7 @@ PUN 2 handles networking. MONKO modules do not create a second networking layer.
 | PunPlayerColourSync | Syncs avatar colour through Photon Custom Properties |
 | PunTagVisuals | Broadcasts tag feedback particles and indicators |
 
-See [the 110-feature catalogue](Documentation/FEATURE_CATALOGUE.md) for the planned feature roadmap.
+See [the 110-feature catalogue](Documentation/FEATURE_CATALOGUE.md) for the roadmap. Batch 1 now includes implemented horror AI and atmosphere modules; follow the [Batch 1 setup guide](Documentation/BATCH_01_HORROR_AI.md) for scene setup and troubleshooting.
 
 ## Setup
 
